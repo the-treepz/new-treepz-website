@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Technology for Ground Transportation Operators | Treepz</title>
+<meta name="description" content="Treepz builds the technology that powers ground transportation: ticketing, cashless payment and trip records for parks, campuses, schools, companies and interstate operators.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Caveat:wght@500&amp;display=swap">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#0A0A0A;}
+body{font-family:'Inter',system-ui,sans-serif;color:#0A0A0A;-webkit-font-smoothing:antialiased;}
+html.lenis,html.lenis body{height:auto;}
+.lenis.lenis-smooth{scroll-behavior:auto !important;}
+a{color:inherit;text-decoration:none;}
+a:hover{color:#FFC044;}
+*{box-sizing:border-box;}
+::selection{background:#FFC044;color:#0A0A0A;}
+@keyframes tz-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tz-cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{opacity:0}}
+</style>
+</helmet>
+
+<div ref="{{ rootRef }}" style="position:relative;">
+
+<dc-import name="Treepz Nav" theme="{{ navTheme }}" hidden="{{ navHidden }}" hint-size="100%,0px"></dc-import>
+
+<section id="top" data-theme="light" data-screen-label="Hero" ref="{{ trackRef }}" style="position:relative;height:280vh;background:#0A0A0A;">
+  <div style="position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#e9a565;">
+    <img data-heroimg="" src="assets/site/hero.jpg" alt="A white Treepz bus on a Lagos lagoon road at sunset, with the Lekki-Ikoyi bridge in the distance" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.14);transform-origin:50% 100%;will-change:transform;">
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,236,210,.25) 0%,rgba(255,236,210,0) 45%,rgba(10,10,10,0) 70%,rgba(10,10,10,.45) 100%);pointer-events:none;"></div>
+    <div style="position:absolute;left:0;right:0;top:clamp(84px,12vh,160px);display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.6vh,28px);padding:0 24px;text-align:center;">
+      <h1 data-hero-h1="" style="margin:0;font-family:'General Sans',sans-serif;font-weight:600;font-size:clamp(38px,min(6.6vw,10vh),108px);line-height:.96;letter-spacing:-.045em;color:#0A0A0A;max-width:1200px;text-wrap:balance;">Made for the people who move people</h1>
+      <div data-hsub="" style="opacity:0;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.2vh,22px);max-width:600px;">
+        <p style="margin:0;font-size:clamp(15px,min(1.3vw,2.2vh),18px);line-height:1.5;color:#1A1A1A;text-wrap:pretty;">From the park gate to the back office, Treepz runs your whole ground transport operation in one place.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+          <a href="book-a-demo.html" style="padding:15px 26px;border-radius:999px;background:#0A0A0A;color:#fff;font-weight:600;font-size:15px;" style-hover="background:#222;color:#FFC044;">Book a demo</a>
+          <a href="#products" style="padding:15px 26px;border-radius:999px;border:1px solid rgba(10,10,10,.3);background:rgba(255,255,255,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#0A0A0A;font-weight:500;font-size:15px;" style-hover="border-color:#0A0A0A;color:#0A0A0A;">See the products</a>
+        </div>
+      </div>
+    </div>
+    <div data-cue="" style="position:absolute;left:50%;bottom:32px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font-size:11px;letter-spacing:.22em;">
+      <span>SCROLL</span>
+      <span style="width:1px;height:28px;background:rgba(255,255,255,.5);position:relative;overflow:hidden;display:block;"><span style="position:absolute;left:0;top:0;width:1px;height:12px;background:#FFC044;animation:tz-cue 1.8s cubic-bezier(.22,1,.36,1) infinite;display:block;"></span></span>
+    </div>
+  </div>
+</section>
+
+<section data-theme="light" data-screen-label="Trusted by" style="background:#FFFFFF;padding:clamp(56px,7vw,96px) 0;border-bottom:1px solid #EFEFEC;overflow:hidden;">
+  <h2 style="margin:0 auto clamp(28px,3.5vw,44px);max-width:1280px;padding:0 clamp(20px,5vw,72px);text-align:center;font-family:'General Sans',sans-serif;font-weight:400;font-size:clamp(12px,1vw,14px);letter-spacing:.22em;text-transform:uppercase;color:#5E5E5A;">Trusted by Leading Businesses &amp; Professionals</h2>
+  <div style="position:relative;mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 8%,#000 92%,transparent 100%);">
+    <div data-marquee="" style="display:flex;width:max-content;animation:tz-marquee 70s linear infinite;" style-hover="animation-play-state:paused;">
+      <div style="display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);padding-right:clamp(16px,2.4vw,36px);">
+        <sc-for list="{{ logos }}" as="lg" hint-placeholder-count="31">
+          <img src="{{ lg.src }}" alt="{{ lg.alt }}" loading="lazy" style="height:clamp(64px,7vw,104px);width:auto;max-width:200px;object-fit:contain;display:block;flex-shrink:0;">
+        </sc-for>
+      </div>
+      <div aria-hidden="true" style="display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);padding-right:clamp(16px,2.4vw,36px);">
+        <sc-for list="{{ logos }}" as="lg" hint-placeholder-count="31">
+          <img src="{{ lg.src }}" alt="" loading="lazy" style="height:clamp(64px,7vw,104px);width:auto;max-width:200px;object-fit:contain;display:block;flex-shrink:0;">
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="who" data-theme="dark" data-screen-label="Every role" style="position:relative;background:#0A0A0A;color:#fff;padding:clamp(80px,12vw,160px) 0;overflow:hidden;">
+  <div style="position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px);display:flex;flex-direction:column;gap:20px;">
+    <div data-reveal="" style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;">
+      <span style="font-size:12px;letter-spacing:.18em;color:#FFC044;">[01] BUILT FOR EVERY ROLE</span>
+      <span style="flex:1;height:1px;background:#2A2A2A;display:block;"></span>
+    </div>
+    <h2 data-split="" style="margin:0 0 40px;font-family:'General Sans',sans-serif;font-weight:600;font-size:clamp(40px,5.6vw,84px);line-height:.98;letter-spacing:-.04em;">One platform, everyone covered</h2>
+  </div>
+  <div style="max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px) 12px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;">
+    <a data-reveal="" data-delay="0" href="book-a-demo.html?product=staff" style="scroll-snap-align:start;flex:0 0 clamp(260px,24vw,320px);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;background:#161616;border:1px solid rgba(255,192,68,.35);color:#fff;transition:border-color .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);" style-hover="border-color:#FFC044;transform:translateY(-6px);color:#fff;">
+      <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#FFC044;">ROLE · 01</span>
+      <h3 style="margin:8px 0 0;font-family:'General Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.025em;">CEO</h3>
+      <span style="font-size:13px;color:#8A8A86;">Moving your whole workforce</span>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#B8B8B4;flex:1;">Book staff transportation for every employee, with one clear bill and a record of every trip.</p>
+      <span style="margin-top:8px;font-size:14px;font-weight:600;color:#FFC044;">Book staff buses →</span>
+    </a>
+    <a data-reveal="" data-delay="80" href="book-a-demo.html?product=staff" style="scroll-snap-align:start;flex:0 0 clamp(260px,24vw,320px);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;background:#161616;border:1px solid rgba(255,192,68,.35);color:#fff;transition:border-color .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);" style-hover="border-color:#FFC044;transform:translateY(-6px);color:#fff;">
+      <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#FFC044;">ROLE · 02</span>
+      <h3 style="margin:8px 0 0;font-family:'General Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.025em;">HR Manager</h3>
+      <span style="font-size:13px;color:#8A8A86;">Planning for your teams</span>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#B8B8B4;flex:1;">Plan a team trip or retreat, or set up daily staff buses — routes, seats and headcounts handled.</p>
+      <span style="margin-top:8px;font-size:14px;font-weight:600;color:#FFC044;">Plan team transport →</span>
+    </a>
+    <a data-reveal="" data-delay="160" href="book-a-demo.html?product=school" style="scroll-snap-align:start;flex:0 0 clamp(260px,24vw,320px);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;background:#161616;border:1px solid rgba(255,192,68,.35);color:#fff;transition:border-color .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);" style-hover="border-color:#FFC044;transform:translateY(-6px);color:#fff;">
+      <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#FFC044;">ROLE · 03</span>
+      <h3 style="margin:8px 0 0;font-family:'General Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.025em;">School Principal</h3>
+      <span style="font-size:13px;color:#8A8A86;">Getting students there safely</span>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#B8B8B4;flex:1;">Book a school bus service or an excursion, with trip records the school and parents can see.</p>
+      <span style="margin-top:8px;font-size:14px;font-weight:600;color:#FFC044;">Book school buses →</span>
+    </a>
+    <a data-reveal="" data-delay="240" href="book-a-demo.html?product=parks" style="scroll-snap-align:start;flex:0 0 clamp(260px,24vw,320px);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;transition:border-color .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);" style-hover="border-color:#FFC044;transform:translateY(-6px);color:#fff;">
+      <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#BFD9FF;">ROLE · 04</span>
+      <h3 style="margin:8px 0 0;font-family:'General Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.025em;">Operators</h3>
+      <span style="font-size:13px;color:#8A8A86;">Running parks and fleets</span>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#B8B8B4;flex:1;">See every trip, every fare and every bus, in one place.</p>
+      <span style="margin-top:8px;font-size:14px;font-weight:600;color:#FFC044;">See the park system →</span>
+    </a>
+    <a data-reveal="" data-delay="320" href="book-a-demo.html?product=parks" style="scroll-snap-align:start;flex:0 0 clamp(260px,24vw,320px);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;transition:border-color .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);" style-hover="border-color:#FFC044;transform:translateY(-6px);color:#fff;">
+      <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#BFD9FF;">ROLE · 05</span>
+      <h3 style="margin:8px 0 0;font-family:'General Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.025em;">Drivers</h3>
+      <span style="font-size:13px;color:#8A8A86;">On the road every day</span>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#B8B8B4;flex:1;">Know your schedule, your route, and exactly what you earned.</p>
+      <span style="margin-top:8px;font-size:14px;font-weight:600;color:#FFC044;">How drivers use it →</span>
+    </a>
+    <a data-reveal="" data-delay="320" href="book-a-demo.html?product=rideshare" style="scroll-snap-align:start;flex:0 0 clamp(260px,24vw,320px);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;transition:border-color .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);" style-hover="border-color:#FFC044;transform:translateY(-6px);color:#fff;">
+      <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#BFD9FF;">ROLE · 06</span>
+      <h3 style="margin:8px 0 0;font-family:'General Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.025em;">Riders</h3>
+      <span style="font-size:13px;color:#8A8A86;">Commuting daily</span>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#B8B8B4;flex:1;">Schedule a ride, pay cashless, and earn points toward free rides.</p>
+      <span style="margin-top:8px;font-size:14px;font-weight:600;color:#FFC044;">Ride with Treepz →</span>
+    </a>
+    <a data-reveal="" data-delay="320" href="book-a-demo.html?product=parks" style="scroll-snap-align:start;flex:0 0 clamp(260px,24vw,320px);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#fff;transition:border-color .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);" style-hover="border-color:#FFC044;transform:translateY(-6px);color:#fff;">
+      <span style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#BFD9FF;">ROLE · 07</span>
+      <h3 style="margin:8px 0 0;font-family:'General Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:-.025em;">Finance</h3>
+      <span style="font-size:13px;color:#8A8A86;">Keeping the books</span>
+      <p style="margin:0;font-size:16px;line-height:1.5;color:#B8B8B4;flex:1;">Every trip recorded, so the books — and the financiers — can trust the numbers.</p>
+      <span style="margin-top:8px;font-size:14px;font-weight:600;color:#FFC044;">See the records →</span>
+    </a>
+  </div>
+</section>
+
+<section id="products" data-theme="light" data-screen-label="Products" style="position:relative;background:#FFFFFF;background-image:linear-gradient(rgba(10,10,10,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(10,10,10,.045) 1px,transparent 1px);background-size:96px 96px;padding:clamp(80px,12vw,160px) clamp(20px,5vw,72px);">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:20px;">
+    <div data-reveal="" style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;">
+      <span style="font-size:12px;letter-spacing:.18em;color:#5E5E5A;">[02] PRODUCTS</span>
+      <span style="flex:1;height:1px;background:#E6E6E3;display:block;"></span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;">
+      <h2 data-split="" style="margin:0;font-family:'General Sans',sans-serif;font-weight:600;font-size:clamp(44px,5.6vw,84px);line-height:.98;letter-spacing:-.04em;">One platform, six products</h2>
+      <p data-reveal="" style="margin:0;max-width:420px;font-size:17px;line-height:1.55;color:#2A2A2A;">Named with Treepz, grouped by where the platform runs. The same ticketing and payment engine underneath every one.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;">
+      <sc-for list="{{ products }}" as="pr" hint-placeholder-count="6">
+        <a data-reveal="" data-tt-host="" href="book-a-demo.html?product={{ pr.slug }}" style="display:flex;flex-direction:column;border-radius:24px;background:#0A0A0A;overflow:hidden;color:#fff;border:1px solid #1E1E1E;transition:transform .9s cubic-bezier(.22,1,.36,1),border-color .8s,box-shadow .8s;" style-hover="transform:translateY(-6px);border-color:rgba(255,192,68,.55);box-shadow:0 30px 60px rgba(0,0,0,.18);color:#fff;">
+          <div style="position:relative;aspect-ratio:16/10;background:#111;overflow:hidden;">
+            <video data-vid="" src="{{ pr.vid }}" poster="{{ pr.img }}" aria-label="{{ pr.alt }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);transition:transform 1.2s cubic-bezier(.22,1,.36,1);"></video>
+            <span style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.45) 0%,rgba(10,10,10,0) 35%);pointer-events:none;"></span>
+            <span style="position:absolute;left:16px;top:14px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#FFC044;">{{ pr.n }}</span>
+            <span style="position:absolute;right:16px;top:14px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.16em;color:#8A8A86;">{{ pr.group }}</span>
+          </div>
+          <div style="padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1;border-top:1px solid #1E1E1E;">
+            <h3 style="margin:0;font-family:'General Sans',sans-serif;font-weight:600;font-size:24px;letter-spacing:-.02em;">{{ pr.name }}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.5;color:#B8B8B4;flex:1;">{{ pr.line }}</p>
+            <span style="margin-top:10px;font-size:14px;font-weight:600;color:#FFC044;">Book a demo →</span>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section data-theme="dark" data-screen-label="Where we operate" style="position:relative;background:#05070a;color:#fff;padding:clamp(80px,12vw,160px) clamp(20px,5vw,72px) clamp(40px,6vw,80px);overflow:hidden;">
+  <div style="max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:24px;position:relative;z-index:1;">
+    <div data-reveal="" style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',monospace;">
+      <span style="font-size:12px;letter-spacing:.18em;color:#FFC044;">[03] ONE ENGINE, MANY CITIES</span>
+      <span style="flex:1;height:1px;background:#2A2A2A;display:block;"></span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;">
+      <h2 data-split="" style="margin:0;max-width:820px;font-family:'General Sans',sans-serif;font-weight:600;font-size:clamp(36px,4.6vw,68px);line-height:1;letter-spacing:-.04em;">The same engine, moving people across four continents.</h2>
+      <div data-reveal="" style="display:flex;gap:clamp(20px,3vw,40px);">
+        <div style="display:flex;flex-direction:column;gap:4px;"><span style="font-family:'General Sans',sans-serif;font-weight:600;font-size:clamp(32px,3.4vw,48px);letter-spacing:-.04em;color:#FFC044;">25</span><span style="font-size:13px;color:#B8B8B4;">cities</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px;"><span style="font-family:'General Sans',sans-serif;font-weight:600;font-size:clamp(32px,3.4vw,48px);letter-spacing:-.04em;color:#FFC044;">6</span><span style="font-size:13px;color:#B8B8B4;">countries</span></div>
+        <div style="display:flex;flex-direction:column;gap:4px;"><span style="font-family:'General Sans',sans-serif;font-weight:600;font-size:clamp(32px,3.4vw,48px);letter-spacing:-.04em;color:#FFC044;">4</span><span style="font-size:13px;color:#B8B8B4;">continents</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="position:relative;max-width:1400px;margin:clamp(8px,2vw,24px) auto 0;height:clamp(420px,62vw,760px);">
+    <canvas data-globe="" aria-label="A slowly turning globe at night with glowing yellow routes linking Treepz cities: Lagos, Abuja, Accra, Nairobi, Kampala and Toronto." style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,rgba(5,7,10,0) 0%,#05070a 100%);pointer-events:none;"></div>
+  </div>
+  <div data-reveal="" style="position:relative;max-width:1280px;margin:-40px auto 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+    <sc-for list="{{ hubs }}" as="hb" hint-placeholder-count="6">
+      <span style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);font-size:13px;"><span style="width:6px;height:6px;border-radius:50%;background:#FFC044;display:block;"></span>{{ hb.city }} <span style="color:#8A8A86;">{{ hb.country }}</span></span>
+    </sc-for>
+  </div>
+</section>
+
+<section data-theme="dark" data-screen-label="Testimonial" style="position:relative;min-height:92vh;display:flex;align-items:flex-end;background:#0A0A0A;color:#fff;overflow:hidden;">
+  <img data-parallax="0.12" src="assets/site/testimonial-park.png" alt="Drivers seated at the CMS T&amp;M launch" style="position:absolute;left:0;top:-12%;width:100%;height:124%;object-fit:cover;object-position:50% 35%;opacity:.55;">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,10,.2) 0%,rgba(10,10,10,.88) 75%);"></div>
+  <blockquote style="position:relative;margin:0 auto;max-width:1280px;width:100%;padding:clamp(80px,10vw,140px) clamp(20px,5vw,72px);display:flex;flex-direction:column;gap:28px;">
+    <span data-reveal="" style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.18em;color:#FFC044;">[04] FROM THE FIELD</span>
+    <p data-split="" style="margin:0;font-family:'General Sans',sans-serif;font-weight:500;font-size:clamp(28px,3.8vw,56px);line-height:1.1;letter-spacing:-.03em;max-width:1000px;">Before TMO, our parks ran on paper and trust. Now every trip, every fare and every driver’s day is on record. Our drivers go home knowing exactly what they earned, our riders don’t need cash, and for the first time we can see the whole operation in one place.</p>
+    <footer data-reveal="" style="font-size:15px;color:#B8B8B4;">— CMS T&amp;M</footer>
+  </blockquote>
+</section>
+
+<section id="demo" data-theme="dark" data-screen-label="Closing" style="position:relative;background:#0A0A0A;color:#fff;padding:clamp(140px,18vw,240px) clamp(20px,5vw,72px);border-top:1px solid #1A1A1A;overflow:hidden;">
+  
+  <div style="position:absolute;left:50%;top:50%;width:900px;height:900px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,192,68,.10) 0%,rgba(255,192,68,0) 60%);pointer-events:none;"></div>
+  <div style="position:relative;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:40px;">
+    <span data-reveal="" style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.18em;color:#FFC044;">[05] ALWAYS ON</span>
+    <h2 data-split="" style="margin:0;font-family:'General Sans',sans-serif;font-weight:600;font-size:clamp(56px,10vw,168px);line-height:.92;letter-spacing:-.05em;">The system that never sleeps.</h2>
+    <p data-reveal="" style="margin:0;max-width:620px;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#B8B8B4;text-wrap:pretty;">Your buses run every day. Your technology should too. Power your whole operation on Treepz, from the first departure to the final audit.</p>
+    <a data-reveal="" href="mailto:marketing@treepz.com" style="padding:18px 30px;border-radius:999px;background:#FFC044;color:#0A0A0A;font-weight:600;font-size:17px;box-shadow:0 0 40px rgba(255,192,68,.4);" style-hover="background:#ffcf6b;color:#0A0A0A;">Book a demo</a>
+  </div>
+</section>
+
+<footer id="company" data-theme="dark" style="background:#0A0A0A;color:#fff;padding:72px clamp(20px,5vw,72px) 40px;border-top:1px solid #1A1A1A;">
+  <div style="max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:32px 40px;">
+    <div style="display:flex;flex-direction:column;gap:16px;grid-column:1 / -1;min-width:0;max-width:420px;">
+      <img src="assets/site/logo-white.png" alt="Treepz" style="height:28px;width:auto;align-self:flex-start;">
+      <p style="margin:0;max-width:340px;font-size:15px;line-height:1.5;color:#B8B8B4;">Treepz builds the technology that powers ground transportation.</p>
+      <a href="mailto:marketing@treepz.com" style="font-size:15px;color:#fff;">marketing@treepz.com</a>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
+      <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;color:#8A8A86;margin-bottom:4px;">PRODUCTS</span>
+      <sc-for list="{{ products }}" as="pr" hint-placeholder-count="6">
+        <a href="book-a-demo.html?product={{ pr.slug }}" style="color:#D8D8D4;">{{ pr.name }}</a>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;">
+      <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;color:#8A8A86;margin-bottom:4px;">COMPANY</span>
+      <a href="about.html" style="color:#D8D8D4;">About us</a>
+      <a href="https://treepz.notion.site/Open-Positions-at-Treepz-Global-1cf36abc474280d7ac3ee66442ac824b" target="_blank" style="color:#D8D8D4;">Careers</a>
+      <a href="blog.html?cat=stories" style="color:#D8D8D4;">Blog</a>
+      <a href="blog.html?cat=news" style="color:#D8D8D4;">Newsroom</a>
+      <a href="problem-we-solve.html" style="color:#D8D8D4;">The problem we solve</a>
+      <a href="mailto:marketing@treepz.com" style="color:#D8D8D4;">Contact</a>
+      <span style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.16em;color:#8A8A86;margin:14px 0 4px;">SOCIAL</span>
+      <a href="#" style="color:#D8D8D4;">LinkedIn</a>
+      <a href="#" style="color:#D8D8D4;">Instagram</a>
+      <a href="#" style="color:#D8D8D4;">X</a>
+    </div>
+  </div>
+  <div style="max-width:1280px;margin:56px auto 0;padding-top:24px;border-top:1px solid #1A1A1A;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.12em;color:#8A8A86;">
+    <span>© 2026 TREEPZ</span>
+    <span style="padding:4px 10px;border-radius:999px;border:1px solid #2A2A2A;">PREVIEW BUILD</span>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { navTheme: 'dark', navHidden: false, menuOpen: false, mobile: false, mobileOpen: false };
+  rootRef = React.createRef(); trackRef = React.createRef(); canvasRef = React.createRef(); probRef = React.createRef();
+  products = [
+    { n: '01', group: 'PARKS', kind: 'park', slug: 'parks', img: 'assets/products/parks.jpg', vid: 'https://d8j0ntlcm91z4.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/hf_20261117_111134_77338fe6-56a5-4786-8352-3a1e5cf221f6.mp4', name: 'Parks and Terminals', line: 'Ticketing, payment and records for a park or terminal, end to end.', alt: 'Commuters tapping cards at the gates of a modern Lagos bus terminal' },
+    { n: '02', group: 'CAMPUSES', kind: 'shuttle', slug: 'campus', img: 'assets/products/campus.jpg', vid: 'https://d8j0ntlcm91z4.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/hf_20261117_111138_9dbe9e64-8c80-4963-b6f1-79a37cba747a.mp4', name: 'Campus Commute', line: 'Shuttles timed around lectures, with rider cards and no cash at the gate.', alt: 'A white campus shuttle on a university loop road' },
+    { n: '03', group: 'SCHOOLS', kind: 'school', slug: 'school', img: 'assets/products/school.jpg', vid: 'https://d8j0ntlcm91z4.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/hf_20261117_111143_4464ca11-d01a-4141-be53-29017eeb628e.mp4', name: 'School Run', line: 'Scheduled school buses, with trip records the school and parents can see.', alt: 'Pupils boarding a yellow and white school bus at a school gate' },
+    { n: '04', group: 'COMPANIES', kind: 'staff', slug: 'staff', img: 'assets/products/staff.jpg', vid: 'https://d8j0ntlcm91z4.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/hf_20261117_111452_4611dc38-c76a-49dd-adba-55774e217bf4.mp4', name: 'Staff Bus Solution', line: 'Scheduled staff buses, with a clear record of every trip and its cost.', alt: 'Staff stepping off white buses at a Lagos office tower' },
+    { n: '05', group: 'RIDERS', kind: 'car', slug: 'rideshare', img: 'assets/products/rideshare.jpg', vid: 'https://d8j0ntlcm91z4.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/hf_20261117_111455_e38e62f8-3a7b-43c2-841f-81a124b73687.mp4', name: 'Ride Share', line: 'Schedule the daily commute, pay cashless, earn points toward free rides.', alt: 'A white minibus pulling up for commuters on a Lagos expressway' },
+    { n: '06', group: 'CITIES', kind: 'coach', slug: 'interstate', img: 'assets/products/interstate.jpg', vid: 'https://d8j0ntlcm91z4.cloudfront.net/user_31Eohx9DoAzMOgf4iqqRCsDSGOA/hf_20261117_111919_2e652358-f5f5-4c73-89cc-28424072adb7.mp4', name: 'Interstate Travel', line: 'Book seats between cities ahead, pay cashless, see every booking.', alt: 'A white intercity coach on an open Nigerian highway' },
+  ];
+  // Schematic only. Only CMS–Ajah is live; every other line is illustrative.
+  net = {
+    nodes: [
+      { x: 0.14, y: 0.70, name: 'CMS', tag: 'LIVE', live: true },
+      { x: 0.30, y: 0.76, name: 'Ajah', tag: 'LIVE', live: true },
+      { x: 0.22, y: 0.40, name: 'Ibadan', tag: 'CAMPUS · ILLUSTRATIVE' },
+      { x: 0.66, y: 0.22, name: 'Abuja', tag: 'INTERSTATE · ILLUSTRATIVE' },
+      { x: 0.46, y: 0.58, name: 'Benin City', tag: 'INTERSTATE · ILLUSTRATIVE' },
+      { x: 0.70, y: 0.80, name: 'Port Harcourt', tag: 'STAFF · ILLUSTRATIVE' },
+    ],
+    edges: [[0, 1, 'live'], [0, 2], [2, 3], [0, 4], [4, 5], [4, 3]],
+  };
+  tiles = Array.from({ length: 84 }, (_, i) => ({ r: Math.floor(i / 12), c: i % 12, k: Math.random() }));
+  lastY = 0; disposers = [];
+
+  componentDidMount() {
+    this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.addEventListener('resize', this.onResize); this.onResize();
+    window.addEventListener('scroll', this.onScrollRaf, { passive: true });
+    const base = document.baseURI;
+    const root = this.rootRef.current;
+    this.splitHero();
+    this.vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (v.getAttribute('src')) { v.preload = 'auto'; v.play().catch(() => {}); } } else v.pause(); }), { threshold: 0.25 });
+    root.querySelectorAll('video[data-vid]').forEach((v) => this.vio.observe(v));
+    this.disposers.push(() => this.vio.disconnect());
+    import(new URL('treepz-globe.js', base).href).then((m) => {
+      const c = root.querySelector('canvas[data-globe]'); if (this.dead || !c) return;
+      m.mountGlobe(c).then((g) => { if (this.dead) g.dispose(); else this.disposers.push(g.dispose); });
+    }).catch((e) => console.warn('globe', e));
+    this.waitFor(() => window.gsap && window.ScrollTrigger && window.Lenis, () => this.setupMotion());
+    this.onScroll();
+  }
+  waitFor(test, cb, n = 0) { if (this.dead) return; if (test()) return cb(); if (n > 200) return cb(true); setTimeout(() => this.waitFor(test, cb, n + 1), 50); }
+  componentWillUnmount() {
+    this.dead = true;
+    window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScrollRaf);
+    this.disposers.forEach((d) => d());
+    if (this.lenis) this.lenis.destroy();
+    if (this.tick) window.gsap.ticker.remove(this.tick);
+    if (window.ScrollTrigger) window.ScrollTrigger.getAll().forEach((t) => t.kill());
+    if (this.root && this.onAnchor) this.root.removeEventListener('click', this.onAnchor);
+  }
+  onResize = () => { this.secs = null; const m = innerWidth < 960; if (m !== this.state.mobile) this.setState({ mobile: m }); };
+
+  setupMotion(failed) {
+    const root = this.rootRef.current; if (!root || failed || this.reduced) return;
+    const { gsap, ScrollTrigger, Lenis } = window;
+    gsap.registerPlugin(ScrollTrigger);
+    this.lenis = new Lenis({ lerp: 0.14, smoothWheel: true, syncTouch: false });
+    this.lenis.on('scroll', ScrollTrigger.update);
+    this.tick = (t) => this.lenis.raf(t * 1000);
+    gsap.ticker.add(this.tick); gsap.ticker.lagSmoothing(0);
+    this.root = root;
+    this.onAnchor = (e) => {
+      const a = e.target.closest('a[href^="#"]'); if (!a) return;
+      const id = a.getAttribute('href'); if (id.length < 2) return;
+      const el = root.querySelector(id); if (!el) return;
+      e.preventDefault(); this.setState({ menuOpen: false }); this.lenis.scrollTo(el, { duration: 1.6 });
+    };
+    root.addEventListener('click', this.onAnchor);
+
+    const E = 'expo.out';
+    root.querySelectorAll('[data-split]').forEach((el) => {
+      if (el.children.length) return;
+      const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span style="display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em"><span data-sw style="display:inline-block">${esc(w)}</span></span>`).join(' ');
+      gsap.from(el.querySelectorAll('[data-sw]'), { yPercent: 110, rotate: 4, duration: 1.15, ease: E, stagger: 0.06, scrollTrigger: { trigger: el, start: 'top 86%' } });
+    });
+    root.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
+      gsap.fromTo(el, { autoAlpha: 0, y: 32 }, {
+        autoAlpha: 1, y: 0, duration: 1.1, ease: E, delay: (+el.dataset.delay || 0) / 1000,
+        scrollTrigger: { trigger: el, start: 'top 88%' },
+        onStart: () => el.querySelectorAll('[data-count]').forEach((n) => this.countUp(n)),
+      });
+    });
+    root.querySelectorAll('[data-parallax]').forEach((el) => {
+      const s = +el.dataset.parallax;
+      gsap.fromTo(el, { yPercent: -s * 100 }, { yPercent: s * 100, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    root.querySelectorAll('[data-float]').forEach((el, i) => gsap.to(el, { y: -10, duration: 3.2 + i * 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1 }));
+  }
+
+  heroProgress() {
+    const el = this.trackRef.current; if (!el) return 0;
+    const r = el.getBoundingClientRect();
+    return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  }
+
+  onScrollRaf = () => { if (this.rafPending) return; this.rafPending = true; requestAnimationFrame(() => { this.rafPending = false; this.onScroll(); }); };
+  onScroll = () => {
+    const p = this.heroProgress();
+    const tr = this.trackRef.current && this.trackRef.current.getBoundingClientRect();
+    this.updateHero(p);
+
+    let theme = 'dark';
+    if (!this.secs && this.rootRef.current) this.secs = [...this.rootRef.current.querySelectorAll('[data-theme]')];
+    const secs = this.secs || [];
+    for (const s of secs) { const r = s.getBoundingClientRect(); if (r.top <= 40 && r.bottom > 40) { theme = s.dataset.theme; break; } }
+    const y = scrollY, hidden = y > this.lastY + 4 && y > 240 && !this.state.menuOpen ? true : (y < this.lastY - 4 ? false : this.state.navHidden);
+    this.lastY = y;
+    if (theme !== this.state.navTheme || hidden !== this.state.navHidden) this.setState({ navTheme: theme, navHidden: hidden });
+
+    const pe = this.probRef.current;
+    if (pe) {
+      const r = pe.getBoundingClientRect(), pp = Math.min(0.999, Math.max(0, -r.top / (r.height - innerHeight)));
+      const bar = this.probBar || (this.probBar = pe.querySelector('[data-probbar]')); if (bar) bar.style.width = (pp * 100).toFixed(1) + '%';
+      const idx = Math.floor(pp * 5);
+      if (idx !== this.probIdx) {
+        this.probIdx = idx;
+        pe.querySelectorAll('[data-st]').forEach((s, i) => { s.style.color = i === idx ? '#0A0A0A' : (i < idx ? '#B8B8B4' : '#D2D2CE'); s.style.transform = i === idx ? 'translateX(12px)' : 'none'; });
+        const led = pe.querySelector('[data-vis="ledger"]'), dash = pe.querySelector('[data-vis="dash"]'), hl = pe.querySelector('[data-hl]');
+        const showDash = idx >= 2;
+        led.style.opacity = showDash ? '0' : '1'; led.style.filter = showDash ? 'blur(6px)' : 'none';
+        led.style.transform = showDash ? 'rotate(-8deg) translateY(-60px) scale(.9)' : (idx === 1 ? 'rotate(-1deg)' : 'rotate(-2.5deg)');
+        dash.style.opacity = showDash ? '1' : '0'; dash.style.transform = showDash ? 'none' : 'translateY(40px) scale(.96)';
+        hl.style.borderColor = idx === 4 ? '#FFC044' : 'rgba(255,255,255,.1)'; hl.style.boxShadow = idx === 4 ? '0 0 40px rgba(255,192,68,.25)' : 'none';
+      }
+    }
+  };
+
+  splitHero() {
+    const h1 = this.rootRef.current && this.rootRef.current.querySelector('[data-hero-h1]'); if (!h1 || h1.dataset.split) return;
+    h1.dataset.split = '1';
+    const wrap = (node) => {
+      [...node.childNodes].forEach((n) => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const ws = document.createElement('span'); ws.style.cssText = 'display:inline-block;white-space:nowrap;';
+            [...w].forEach((ch) => { const s = document.createElement('span'); s.dataset.ch = ''; s.textContent = ch; s.style.cssText = 'display:inline-block;opacity:0;will-change:transform,opacity;'; ws.appendChild(s); });
+            frag.appendChild(ws);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && !n.hasAttribute('data-ulbar')) wrap(n);
+      });
+    };
+    wrap(h1);
+    this.hv = { chars: [...h1.querySelectorAll('[data-ch]')], sub: this.rootRef.current.querySelector('[data-hsub]'), img: this.rootRef.current.querySelector('[data-heroimg]'), cue: this.rootRef.current.querySelector('[data-cue]') };
+    this.updateHero(this.heroProgress());
+  }
+
+  updateHero(p) {
+    const o = this.hv; if (!o) return;
+    p = Math.round(p * 1000) / 1000; if (p === this.lastHeroP) return; this.lastHeroP = p;
+    const c = (x) => Math.min(1, Math.max(0, x)), ease = (t) => 1 - Math.pow(1 - t, 3);
+    const n = o.chars.length, span = 0.34;
+    o.chars.forEach((s, i) => {
+      const t = ease(c((p - 0.005 - (i / n) * span) / 0.08));
+      s.style.opacity = t;
+      s.style.transform = `translateY(${(1 - t) * 0.18}em) rotate(${(1 - t) * 4}deg)`;
+    });
+    const sub = ease(c((p - 0.44) / 0.1));
+    o.sub.style.opacity = sub; o.sub.style.transform = `translateY(${(1 - sub) * 20}px)`; o.sub.style.pointerEvents = sub > 0.5 ? 'auto' : 'none';
+    o.img.style.transform = `scale(${1.14 - ease(c(p / 0.9)) * 0.14})`;
+    o.cue.style.opacity = 1 - c(p / 0.06);
+  }
+
+  countUp(n) {
+    if (n.dataset.done) return; n.dataset.done = '1';
+    const to = +n.dataset.count, pre = n.dataset.pre || '', suf = n.dataset.suf || '', t0 = performance.now(), dur = 1600;
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+      n.textContent = pre + Math.round(to * e).toLocaleString('en-GB') + suf;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  logos = [{ src: 'https://www.treepz.com/Companies%20Trust%20Us%20(3).png', alt: 'Partner logo 1' }, { src: 'https://www.treepz.com/parternlogo.png', alt: 'Partner logo 2' }, { src: 'https://www.treepz.com/Companies%20Trust%20(7).png', alt: 'Partner logo 3' }, { src: 'https://www.treepz.com/truenorth.png', alt: 'Partner logo 4' }, { src: 'https://www.treepz.com/Companies%20Trust%20(2).png', alt: 'Partner logo 5' }, { src: 'https://www.treepz.com/Companies%20Trust%20Us%20Quantum%20Dynamics.png', alt: 'Partner logo 6' }, { src: 'https://www.treepz.com/Companies%20that%20trust%20us.png', alt: 'Partner logo 7' }, { src: 'https://www.treepz.com/nssf.png', alt: 'Partner logo 8' }, { src: 'https://www.treepz.com/Companies%20Trust%20(5).png', alt: 'Partner logo 9' }, { src: 'https://www.treepz.com/GopelPillarsChurch.png', alt: 'Partner logo 10' }, { src: 'https://www.treepz.com/MTN.png', alt: 'Partner logo 11' }, { src: 'https://www.treepz.com/BrightSparks.png', alt: 'Partner logo 12' }, { src: 'https://www.treepz.com/RBS.png', alt: 'Partner logo 13' }, { src: 'https://www.treepz.com/EleveationChurch.png', alt: 'Partner logo 14' }, { src: 'https://www.treepz.com/liberty%20(1).png', alt: 'Partner logo 15' }, { src: 'https://www.treepz.com/Lagos%20Business%20School%20(1).png', alt: 'Partner logo 16' }, { src: 'https://www.treepz.com/Companies%20Trust%20(4).png', alt: 'Partner logo 17' }, { src: 'https://www.treepz.com/Kingmakers%20(1).png', alt: 'Partner logo 18' }, { src: 'https://www.treepz.com/kere.png', alt: 'Partner logo 19' }, { src: 'https://www.treepz.com/investmentreview.png', alt: 'Partner logo 20' }, { src: 'https://www.treepz.com/intercar.png', alt: 'Partner logo 21' }, { src: 'https://www.treepz.com/Companies%20Trust%20Us%20(1).png', alt: 'Partner logo 22' }, { src: 'https://www.treepz.com/Companies%20Trust%20(3).png', alt: 'Partner logo 23' }, { src: 'https://www.treepz.com/eagc%20(2).png', alt: 'Partner logo 24' }, { src: 'https://www.treepz.com/Companies%20Trust%20Dalberg.png', alt: 'Partner logo 25' }, { src: 'https://www.treepz.com/cu-logo.png', alt: 'Partner logo 26' }, { src: 'https://www.treepz.com/Companies%20Trust%20(1).png', alt: 'Partner logo 27' }, { src: 'https://www.treepz.com/Companies%20trust%20us.png', alt: 'Partner logo 28' }, { src: 'https://www.treepz.com/jereimah.png', alt: 'Partner logo 30' }, { src: 'https://www.treepz.com/LBS-Logo.png', alt: 'Partner logo 31' }];
+  renderVals() {
+    const dark = this.state.navTheme === 'dark';
+    return {
+      rootRef: this.rootRef, trackRef: this.trackRef, canvasRef: this.canvasRef, probRef: this.probRef,
+      products: this.products, tiles: this.tiles, logos: this.logos,
+      hubs: [{ city: 'Lagos', country: 'Nigeria' }, { city: 'Abuja', country: 'Nigeria' }, { city: 'Accra', country: 'Ghana' }, { city: 'Nairobi', country: 'Kenya' }, { city: 'Kampala', country: 'Uganda' }, { city: 'Toronto', country: 'Canada · HQ' }],
+      navTheme: this.state.navTheme, navHidden: this.state.navHidden,
+      navDark: dark, navLight: !dark,
+      navBg: dark ? 'rgba(18,18,18,.42)' : 'rgba(255,255,255,.72)',
+      navFg: dark ? '#FFFFFF' : '#0A0A0A',
+      navBorder: dark ? 'rgba(255,255,255,.14)' : 'rgba(10,10,10,.1)',
+      navTransform: this.state.navHidden ? 'translateY(-120px)' : 'translateY(0)',
+      desktop: !this.state.mobile, mobile: this.state.mobile,
+      menuOpen: this.state.menuOpen && !this.state.mobile, mobileOpen: this.state.mobileOpen,
+      openMenu: () => { clearTimeout(this.menuT); this.setState({ menuOpen: true }); },
+      keepMenu: () => clearTimeout(this.menuT),
+      leaveMenu: () => { clearTimeout(this.menuT); this.menuT = setTimeout(() => this.setState({ menuOpen: false }), 220); },
+      mosaicH: this.state.mobile ? '460px' : '600px',
+      probGap: this.state.mobile ? '20px' : 'clamp(24px,5vw,72px)',
+      probPad: this.state.mobile ? '84px 20px 24px' : '96px clamp(20px,5vw,72px) 40px',
+      probVisH: this.state.mobile ? '36vh' : 'min(64vh,580px)',
+      probLineGap: this.state.mobile ? '8px' : '14px',
+      netH: this.state.mobile ? '320px' : '380px',
+      closeMenu: () => this.setState({ menuOpen: false }),
+      toggleMenu: () => this.setState((s) => ({ menuOpen: !s.menuOpen })),
+      toggleMobile: () => this.setState((s) => ({ mobileOpen: !s.mobileOpen })),
+    };
+  }
+}
+</script>
+</body>
+</html>
