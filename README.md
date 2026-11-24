@@ -1,12 +1,20 @@
 # Treepz website
 
-Static site — no build step.
+Next.js app (App Router). Shared navigation and footer live in `components/` and wrap every page from `app/layout.tsx`.
 
-- `index.html` — homepage
-- `book-a-demo.html?product=parks|campus|school|staff|rideshare|interstate` — demo booking
+```bash
+npm install
+npm run dev
+```
 
-## Deploy on GitHub Pages
-1. Push this folder's contents to a repo's root.
-2. Settings → Pages → Deploy from branch → `main` / root.
+Routes:
 
-Notes: product videos stream from Higgsfield's CDN and partner logos load from treepz.com. The booking form shows a confirmation and offers a pre-filled email to marketing@treepz.com; connect a form backend to receive submissions.
+- `/` — homepage
+- `/about`
+- `/blog?cat=stories|news`
+- `/problem-we-solve`
+- `/book-a-demo?product=parks|campus|school|staff|rideshare|interstate`
+
+The original static pages (`index.html`, `about.html`, and the rest) are still in the repo as the design source. Product images and logos stay in `assets/` and are served from `/assets` through `public/assets`.
+
+Sections marked `data-theme="light"` or `data-theme="dark"` switch the navbar between the light and dark pill as you scroll.
