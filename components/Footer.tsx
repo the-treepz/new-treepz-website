@@ -3,49 +3,70 @@ import { companyLinks, products, socialLinks } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="footer-grid">
-        <div className="footer-brand">
-          <img src="/assets/site/logo-white.png" alt="Treepz" />
-          <p>Treepz builds the technology that powers ground transportation.</p>
-          <a href="mailto:marketing@treepz.com">marketing@treepz.com</a>
+    <footer className="border-t border-[#1a1a1a] bg-[#0a0a0a] px-[clamp(20px,5vw,72px)] pb-10 pt-[72px] text-white">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] gap-x-10 gap-y-8">
+        <div className="col-span-full flex min-w-0 max-w-[420px] flex-col gap-4">
+          <img src="/assets/site/logo-white.png" alt="Treepz" className="h-7 w-auto self-start" />
+          <p className="m-0 max-w-[340px] text-[15px] leading-[1.5] text-[#b8b8b4]">
+            Treepz builds the technology that powers ground transportation.
+          </p>
+          <a className="text-[15px] hover:text-[#ffc044]" href="mailto:marketing@treepz.com">
+            marketing@treepz.com
+          </a>
         </div>
 
-        <div className="footer-col">
-          <span className="footer-label">PRODUCTS</span>
+        <div className="flex flex-col gap-2.5 text-sm">
+          <span className="mb-1 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#8a8a86]">PRODUCTS</span>
           {products.map((product) => (
-            <Link key={product.slug} href={`/book-a-demo?product=${product.slug}`}>
+            <Link
+              key={product.slug}
+              className="text-[#d8d8d4] hover:text-[#ffc044]"
+              href={`/book-a-demo?product=${product.slug}`}
+            >
               {product.name}
             </Link>
           ))}
         </div>
 
-        <div className="footer-col">
-          <span className="footer-label">COMPANY</span>
+        <div className="flex flex-col gap-2.5 text-sm">
+          <span className="mb-1 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#8a8a86]">COMPANY</span>
           {companyLinks.map((item) => (
             <Link
               key={item.name}
               href={item.href}
+              className="text-[#d8d8d4] hover:text-[#ffc044]"
               target={item.external ? "_blank" : undefined}
               rel={item.external ? "noopener noreferrer" : undefined}
             >
               {item.name}
             </Link>
           ))}
-          <Link href="/problem-we-solve">The problem we solve</Link>
-          <a href="mailto:marketing@treepz.com">Contact</a>
-          <span className="footer-label spaced">SOCIAL</span>
+          <Link className="text-[#d8d8d4] hover:text-[#ffc044]" href="/problem-we-solve">
+            The problem we solve
+          </Link>
+          <a className="text-[#d8d8d4] hover:text-[#ffc044]" href="mailto:marketing@treepz.com">
+            Contact
+          </a>
+          <span className="mb-1 mt-1.5 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#8a8a86]">
+            SOCIAL
+          </span>
           {socialLinks.map((item) => (
-            <a key={item.name} href={item.href} target="_blank" rel="noopener noreferrer">
+            <a
+              key={item.name}
+              className="text-[#d8d8d4] hover:text-[#ffc044]"
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {item.name}
             </a>
           ))}
         </div>
       </div>
 
-      <div className="footer-bar">
+      <div className="mx-auto mt-14 flex max-w-[1280px] flex-wrap justify-between gap-4 border-t border-[#1a1a1a] pt-6 font-[var(--mono)] text-[11px] tracking-[0.12em] text-[#8a8a86]">
         <span>© {new Date().getFullYear()} TREEPZ</span>
-        <span className="footer-badge">PREVIEW BUILD</span>
+        <span className="rounded-full border border-[#2a2a2a] px-2.5 py-1">PREVIEW BUILD</span>
       </div>
     </footer>
   );
