@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
@@ -8,10 +9,21 @@ export const metadata: Metadata = {
     default: "Technology for Ground Transportation Operators | Treepz",
     template: "%s | Treepz",
   },
+=======
+import "./globals.css";
+import { Inter } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const inter = Inter({subsets:['latin'],variable:'--font-sans'});
+
+export const metadata = {
+  title: "Technology for Ground Transportation Operators | Treepz",
+>>>>>>> origin/feature/main
   description:
     "Treepz builds the technology that powers ground transportation: ticketing, cashless payment and trip records for parks, campuses, schools, companies and interstate operators.",
 };
 
+<<<<<<< HEAD
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -31,6 +43,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
       </body>
+=======
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={cn("font-sans", inter.variable)}>
+      <body>{children}</body>
+>>>>>>> origin/feature/main
     </html>
   );
 }
