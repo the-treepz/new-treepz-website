@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import type { gsap } from "gsap";
-import Navbar from "@/features/problem/component/Navbar";
+// import Navbar from "@/features/problem/component/Navbar";
 import Products from "@/features/problem/component/Products";
 import Hero from "@/features/problem/component/Hero";
 import Globe from "@/features/problem/component/Globe";
@@ -11,6 +11,8 @@ import {
   TestimonialSection,
 } from "@/features/problem/component/testimonial-closing";
 import EveryRole from "@/features/problem/component/EveryRole";
+import Navbar from "@/features/problem/component/Navbar";
+import Footer from "@/features/problem/component/Footer";
 
 export default function Home() {
   const rootRef = useRef<HTMLElement | null>(null);
@@ -180,6 +182,7 @@ export default function Home() {
       <ClosingSection />
 
       {/* Footer goes here */}
+      <Footer />
     </main>
   );
 }
