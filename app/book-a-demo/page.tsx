@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import DemoPage from "./DemoPage";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Book a demo",
   description:
