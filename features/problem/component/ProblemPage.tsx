@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-// import TreepzNav from "@/components/treepz-nav";
+import Image from "next/image";
 
 const rows = [
   {
@@ -130,18 +130,21 @@ function Dashboard() {
   return (
     <div className="absolute inset-5 flex translate-y-0 scale-100 flex-col gap-3 text-white sm:inset-8">
       <Card className="border-white/10 bg-white/5 text-white backdrop-blur-xl">
-        <CardContent className="flex items-center justify-between p-4">
-          <img
-            src="/assets/site/logo-white.png"
-            alt="Treepz"
-            className="h-4 w-auto"
-          />
+      <CardContent className="flex items-center justify-between p-4">
+  <Image
+    src="/assets/site/logo-white.png"
+    alt="Treepz"
+    width={120}
+    height={16}
+    priority
+    className="h-4 w-auto"
+  />
 
-          <Badge className="gap-2 border-0 bg-transparent font-mono text-[10px] tracking-widest text-[#BFD9FF]">
-            <span className="h-2 w-2 rounded-full bg-[#FFC044] shadow-[0_0_10px_#FFC044]" />
-            LIVE · TODAY
-          </Badge>
-        </CardContent>
+  <Badge className="gap-2 border-0 bg-transparent font-mono text-[10px] tracking-widest text-[#BFD9FF]">
+    <span className="h-2 w-2 rounded-full bg-[#FFC044] shadow-[0_0_10px_#FFC044]" />
+    LIVE · TODAY
+  </Badge>
+</CardContent>
       </Card>
 
       <div className="grid grid-cols-2 gap-3">
@@ -369,23 +372,20 @@ export default function ProblemPage() {
 
           <div className="flex flex-wrap gap-3">
             <Button
-              asChild
+              render={<a href="book-a-demo.html" />}
               className="h-auto rounded-full bg-[#FFC044] px-7 py-4 text-[15px] font-semibold text-[#0A0A0A] hover:bg-[#FFCF6B]"
             >
-              <a href="book-a-demo.html">
-                Book a demo
-              </a>
+              Book a demo
             </Button>
 
             <Button
-              asChild
+              render={<a href="blog.html?post=tmo-live-at-cms" />}
               variant="outline"
               className="h-auto rounded-full border-white/30 bg-transparent px-7 py-4 text-[15px] text-white hover:border-white hover:bg-white/10 hover:text-white"
             >
-              <a href="blog.html?post=tmo-live-at-cms">
-                Read the CMS T&M story
-              </a>
-            </Button>
+              Read the CMS T&M story
+            </Button> 
+
           </div>
         </div>
       </section>

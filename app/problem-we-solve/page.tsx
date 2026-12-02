@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-export default function ProblemPage() {
-  return null;
-=======
 import ProblemPage from "@/features/problem/component/ProblemPage";
 
 export const metadata = {
@@ -12,5 +8,4 @@ export const metadata = {
 
 export default function Page() {
   return <ProblemPage />;
->>>>>>> origin/feature/main
 }

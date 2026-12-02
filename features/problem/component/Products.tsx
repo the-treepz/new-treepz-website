@@ -85,16 +85,14 @@ export default function Products() {
                   {product.line}
                 </p>
 
-                <Button
-                  asChild
-                  variant="link"
-                  className="flex mt-2.5 h-auto w-fit justify-start gap-2 p-0 text-sm font-semibold text-[#FFC044] hover:text-[#FFD477] hover:no-underline"
-                >
-                  <Link href={`/book-a-demo?product=${product.slug}`}>
-                    Book a demo
-                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </Link>
-                </Button>
+              <Button
+          variant="link"
+          render={<Link href={`/book-a-demo?product=${encodeURIComponent(product.slug)}`} />}
+          className="group mt-2.5 flex h-auto w-fit justify-start gap-2 p-0 text-sm font-semibold text-[#FFC044] hover:text-[#FFD477] hover:no-underline"
+        >
+          Book a demo
+          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+        </Button>
               </CardContent>
             </Card>
           ))}

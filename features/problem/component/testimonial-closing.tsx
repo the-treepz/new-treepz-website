@@ -1,7 +1,6 @@
 
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
 
 export function TestimonialSection() {
   return (
@@ -94,12 +93,10 @@ export function ClosingSection() {
         </p>
 
         <Button
-          asChild
+          render={<a href="mailto:marketing@treepz.com" />}
           className="h-auto rounded-full bg-[#FFC044] px-[30px] py-[18px] text-[17px] font-semibold text-[#0A0A0A] shadow-[0_0_40px_rgba(255,192,68,0.4)] transition-all duration-300 hover:bg-[#FFCF6B] hover:shadow-[0_0_55px_rgba(255,192,68,0.5)]"
         >
-          <a href="mailto:marketing@treepz.com">
-            Book a demo
-          </a>
+          Book a demo
         </Button>
       </div>
     </section>

@@ -109,22 +109,18 @@ export default function Hero() {
 
               <div className="flex flex-wrap justify-center gap-2.5">
                 <Button
-                  asChild
+                  render={<Link href="/book-a-demo" />}
                   className="h-auto rounded-full bg-[#0A0A0A] px-[26px] py-[15px] text-[15px] font-semibold text-white hover:bg-[#222] hover:text-[#FFC044]"
                 >
-                  <Link href="/book-a-demo">
-                    Book a demo
-                  </Link>
+                  Book a demo
                 </Button>
 
                 <Button
-                  asChild
+                  render={<Link href="#products" />}
                   variant="outline"
                   className="h-auto rounded-full border border-black/30 bg-white/35 px-[26px] py-[15px] text-[15px] font-medium text-[#0A0A0A] backdrop-blur-xl hover:border-black hover:bg-white/50 hover:text-[#0A0A0A]"
                 >
-                  <Link href="#products">
-                    See the products
-                  </Link>
+                  See the products
                 </Button>
               </div>
             </div>

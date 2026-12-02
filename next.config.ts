@@ -1,9 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-<<<<<<< HEAD
-  reactStrictMode: true,
-=======
   /* config options here */
   experimental: {
     agentFeedback: true,
@@ -27,7 +24,6 @@ images: {
       },
     },
   },
->>>>>>> origin/feature/main
 };
 
 export default nextConfig;

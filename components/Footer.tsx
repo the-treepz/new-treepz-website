@@ -1,12 +1,20 @@
 import Link from "next/link";
 import { companyLinks, products, socialLinks } from "@/lib/site";
+import Image from "next/image";
 
 export default function Footer() {
   return (
     <footer className="border-t border-[#1a1a1a] bg-[#0a0a0a] px-[clamp(20px,5vw,72px)] pb-10 pt-[72px] text-white">
       <div className="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] gap-x-10 gap-y-8">
         <div className="col-span-full flex min-w-0 max-w-[420px] flex-col gap-4">
-          <img src="/assets/site/logo-white.png" alt="Treepz" className="h-7 w-auto self-start" />
+
+          <Image
+            src="/assets/site/logo-white.png"
+            alt="Treepz"
+            width={120}
+            height={28}
+            className="h-7 w-auto self-start"
+          />
           <p className="m-0 max-w-[340px] text-[15px] leading-[1.5] text-[#b8b8b4]">
             Treepz builds the technology that powers ground transportation.
           </p>
