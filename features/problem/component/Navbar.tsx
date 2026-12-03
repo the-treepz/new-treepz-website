@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { companyLinks, products } from "@/lib/site";
+import Image from "next/image";
 
 type Theme = "dark" | "light";
 type Menu = "products" | "company" | null;
@@ -111,9 +112,8 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`pointer-events-none fixed left-0 right-0 top-4 z-50 flex justify-center px-4 transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          hidden ? "-translate-y-[120px]" : "translate-y-0"
-        }`}
+        className={`pointer-events-none fixed left-0 right-0 top-4 z-50 flex justify-center px-4 transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${hidden ? "-translate-y-[120px]" : "translate-y-0"
+          }`}
       >
         <nav
           className={`pointer-events-auto relative flex w-full max-w-[1100px] items-center justify-between gap-6 rounded-full border px-2 py-2 pl-[22px] backdrop-blur-[20px] [backdrop-filter:blur(20px)_saturate(140%)] [transition:background_0.6s,color_0.6s,border-color_0.6s] ${navTheme}`}
@@ -121,8 +121,19 @@ export default function Navbar() {
           onMouseEnter={clearClose}
           onMouseLeave={scheduleClose}
         >
-          <Link href="/" className="flex items-center text-inherit" aria-label="Treepz home">
-            <img src={logo} alt="Treepz" className="block h-[22px] w-auto" />
+          <Link
+            href="/"
+            className="flex items-center text-inherit"
+            aria-label="Treepz home"
+          >
+            <Image
+              src={logo}
+              alt="Treepz"
+              width={120}
+              height={22}
+              priority
+              className="block h-[22px] w-auto"
+            />
           </Link>
 
           {!mobile && (
@@ -176,11 +187,10 @@ export default function Navbar() {
               </Link>
               <button
                 type="button"
-                className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full border bg-transparent text-lg text-inherit ${
-                  theme === "dark"
-                    ? "border-[rgba(255,255,255,0.14)]"
-                    : "border-[rgba(10,10,10,0.1)]"
-                }`}
+                className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full border bg-transparent text-lg text-inherit ${theme === "dark"
+                  ? "border-[rgba(255,255,255,0.14)]"
+                  : "border-[rgba(10,10,10,0.1)]"
+                  }`}
                 aria-label="Menu"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(true)}
@@ -246,7 +256,13 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] flex flex-col gap-1.5 overflow-auto bg-[#0a0a0a] p-6 text-white" role="dialog" aria-label="Menu">
           <div className="mb-5 flex items-center justify-between">
-            <img src="/assets/site/logo-white.png" alt="Treepz" className="h-[22px] w-auto" />
+            <Image
+              src="/assets/site/logo-white.png"
+              alt="Treepz"
+              width={120}
+              height={22}
+              className="h-[22px] w-auto"
+            />
             <button
               type="button"
               className="grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-[#2a2a2a] bg-transparent text-lg text-white"
