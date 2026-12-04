@@ -222,14 +222,14 @@ function StatusBadge({ status }: StatusBadgeProps) {
 // ADMIN LOGIN VIEW COMPONENT
 // ==========================================
 function AdminLogin({ onLogin }: AdminLoginProps) {
-  const [email, setEmail] = useState<string>('admin@transitops.ng');
-  const [password, setPassword] = useState<string>('admin2026');
+  const [email, setEmail] = useState<string>('');
+  const [password, setPassword] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
 
   const handleAutoFill = (): void => {
-    setEmail('admin@transitops.ng');
-    setPassword('admin2026');
+    setEmail('');
+    setPassword('');
     setError('');
   };
 
@@ -240,7 +240,7 @@ function AdminLogin({ onLogin }: AdminLoginProps) {
 
     if (trimmedEmail && trimmedPassword.length >= 4) {
       setError('');
-      onLogin(trimmedEmail);
+    //   onLogin(trimmedEmail);
     } else {
       setError('Please enter a valid admin email and password (min 4 characters).');
     }
@@ -255,7 +255,7 @@ function AdminLogin({ onLogin }: AdminLoginProps) {
         {/* Header Tag */}
         <div className="flex items-center justify-between mb-6">
           <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#FFC542] font-semibold">
-            01 &middot; ADMIN ACCESS
+        ADMIN ACCESS
           </span>
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#211F1B] border border-white/5 text-[11px] font-mono text-[#9E9B93]">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -264,7 +264,7 @@ function AdminLogin({ onLogin }: AdminLoginProps) {
         </div>
 
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
-          Operator Console
+          Admin Console
         </h1>
         <p className="text-sm text-[#9E9B93] mb-7 leading-relaxed">
           Sign in to review incoming fleet demo requests, inspect operator metrics, and respond to leads.
@@ -290,15 +290,15 @@ function AdminLogin({ onLogin }: AdminLoginProps) {
           <div>
             <div className="flex items-center justify-between mb-2">
               <label htmlFor="admin-password" className="block text-xs font-medium text-[#D1CFC9]">
-                Passkey / Password
+                Password
               </label>
-              <button
+              {/* <button
                 type="button"
                 onClick={handleAutoFill}
                 className="text-[11px] font-mono text-[#FFC542] hover:underline cursor-pointer"
               >
                 Auto-fill demo
-              </button>
+              </button> */}
             </div>
             <div className="relative">
               <input
@@ -337,11 +337,6 @@ function AdminLogin({ onLogin }: AdminLoginProps) {
             <ArrowRight className="w-4 h-4 stroke-[2.2]" />
           </button>
         </form>
-
-        <div className="mt-6 pt-5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-[#68645E]">
-          <span>DEMO: admin@transitops.ng</span>
-          <span>PASS: admin2026</span>
-        </div>
       </div>
     </div>
   );

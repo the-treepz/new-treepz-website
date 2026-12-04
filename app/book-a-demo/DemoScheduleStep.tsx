@@ -1,5 +1,6 @@
 import { handleInput, handleInvalid } from "@/lib/utils";
 import { dateKey } from "./demo-date";
+import Loading from "./Loading";
 
 const times = ["09:00", "10:30", "12:00", "13:30", "15:00", "16:30"];
 const weekdays = [
@@ -39,6 +40,7 @@ type Props = {
   onMeetingModeSelect: (mode: MeetingMode) => void;
   onNotesChange: (notes: string) => void;
   onBack: () => void;
+  loading: boolean;
 };
 
 export default function DemoScheduleStep({
@@ -65,6 +67,7 @@ export default function DemoScheduleStep({
   onMeetingModeSelect,
   onNotesChange,
   onBack,
+  loading,
 }: Props) {
   const todayKey = dateKey(new Date());
   const daysInMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 0).getDate();
@@ -345,9 +348,10 @@ export default function DemoScheduleStep({
         </button>
         <button
           type="submit"
-          className="h-[54px] flex-1 cursor-pointer rounded-full border-0 bg-[#ffc044] px-3 text-sm font-semibold text-[#0a0a0a] shadow-[0_0_30px_rgba(255,192,68,0.35)] transition-colors hover:bg-[#ffcf6b] sm:text-base"
+          className="h-[54px] flex items-center justify-center gap-2 flex-1 cursor-pointer rounded-full border-0 bg-[#ffc044] px-3 text-sm font-semibold text-[#0a0a0a] shadow-[0_0_30px_rgba(255,192,68,0.35)] transition-colors hover:bg-[#ffcf6b] sm:text-base"
         >
-          Confirm demo
+          {loading && <Loading modal={false} />}
+          <span>{loading ? "Submitting..." : " Schedule demo"}</span>
         </button>
       </div>
     </div>

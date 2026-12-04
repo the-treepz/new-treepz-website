@@ -24,6 +24,7 @@ export default function DemoPage({ initialProduct }: { initialProduct?: string }
   const [step, setStep] = useState<1 | 2>(1);
   const [values, setValues] = useState<DemoFormValues>({});
   const [notes, setNotes] = useState("");
+  const [loading, setLoading] = useState(false);
   const [calendarMode, setCalendarMode] = useState<CalendarMode>("single");
   const [selectedDates, setSelectedDates] = useState<string[]>([]);
   const [rangeStart, setRangeStart] = useState<string | null>(null);
@@ -165,7 +166,7 @@ export default function DemoPage({ initialProduct }: { initialProduct?: string }
       setError("Choose at least one day and a time for your demo.");
       return;
     }
-
+    setLoading(true);
 useRequest({
   path: "submit-demo-request",
   method: "POST",
@@ -186,6 +187,7 @@ useRequest({
   },
   toast:"none"
 }).then((res) => {
+    setLoading(false);
     setRequestReady(res.status);
     setError("");
     if(res.status) {
@@ -375,6 +377,7 @@ useRequest({
                     setStep(1);
                     setError("");
                   }}
+                  loading={loading}
                 />
               )}
             </form>
