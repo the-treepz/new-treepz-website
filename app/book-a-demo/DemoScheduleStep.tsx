@@ -348,6 +348,7 @@ export default function DemoScheduleStep({
         </button>
         <button
           type="submit"
+          disabled={loading}
           className="h-[54px] flex items-center justify-center gap-2 flex-1 cursor-pointer rounded-full border-0 bg-[#ffc044] px-3 text-sm font-semibold text-[#0a0a0a] shadow-[0_0_30px_rgba(255,192,68,0.35)] transition-colors hover:bg-[#ffcf6b] sm:text-base"
         >
           {loading && <Loading modal={false} />}
