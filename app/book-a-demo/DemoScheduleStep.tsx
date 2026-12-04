@@ -1,3 +1,4 @@
+import { handleInput, handleInvalid } from "@/lib/utils";
 import { dateKey } from "./demo-date";
 
 const times = ["09:00", "10:30", "12:00", "13:30", "15:00", "16:30"];
@@ -77,7 +78,24 @@ export default function DemoScheduleStep({
 
   return (
     <div className="flex flex-col gap-3.5">
+     <div className="relative"> 
       <span className="font-[var(--mono)] text-[11px] tracking-[0.14em] text-[#8a8a86]">PICK YOUR DAYS</span>
+     {selectedWeekdays.length === 0 ||selectedDates.length === 0 && <input 
+        type="text"
+        placeholder="Enter a date"
+        value={rangeStart ?? ""}
+        onChange={(event) => {
+          let value = event.target.value;
+        }}
+        onBlur={()=>{
+        }}
+        onInvalid={(e) => handleInvalid(e, "Date is required.")}
+        onInput={(e) => handleInput(e)}
+      className="absolute bottom-0 left-0 opacity-0 w-[1px] h-[1px]"
+      required={true}
+      />}
+      </div>
+        
       <div className="flex gap-1 rounded-[14px] border border-white/10 bg-black/35 p-1">
         {(
           [
@@ -101,7 +119,8 @@ export default function DemoScheduleStep({
           </button>
         ))}
       </div>
-
+      
+      
       {calendarMode === "recurring" && (
         <div className="flex flex-col gap-2">
           <span className="text-[13px] text-[#b8b8b4]">
@@ -218,8 +237,24 @@ export default function DemoScheduleStep({
           )}
         </div>
       </div>
-
+      <div className="relative">
+       {!selectedTime && <input 
+        type="text"
+        placeholder="Enter a time"
+        value={rangeStart ?? ""}
+        onChange={(event) => {
+          let value = event.target.value;
+        }}
+        onBlur={()=>{
+        }}
+        onInvalid={(e) => handleInvalid(e, "Time is required.")}
+        onInput={(e) => handleInput(e)}
+      className="absolute bottom-0 left-0 opacity-0 w-[1px] h-[1px]"
+      required={true}
+      />}
       <span className="mt-1 font-[var(--mono)] text-[11px] tracking-[0.14em] text-[#8a8a86]">PICK A TIME (WAT)</span>
+
+      </div>
       <div className="grid grid-cols-3 gap-2">
         {times.map((time) => (
           <button
@@ -237,10 +272,12 @@ export default function DemoScheduleStep({
           </button>
         ))}
       </div>
-
+  <div className="relative">
       <span className="mt-1 font-[var(--mono)] text-[11px] tracking-[0.14em] text-[#8a8a86]">
         HOW WOULD YOU LIKE TO MEET (OPTIONAL)
       </span>
+      
+      </div>
       <div className="grid grid-cols-2 gap-2">
         {(["Online", "On site"] as const).map((mode) => (
           <button

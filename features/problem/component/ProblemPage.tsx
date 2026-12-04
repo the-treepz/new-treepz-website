@@ -372,19 +372,19 @@ export default function ProblemPage() {
 
           <div className="flex flex-wrap gap-3">
             <Button
-              render={<a href="book-a-demo.html" />}
+              render={<a href="/book-a-demo" />}
               className="h-auto rounded-full bg-[#FFC044] px-7 py-4 text-[15px] font-semibold text-[#0A0A0A] hover:bg-[#FFCF6B]"
             >
               Book a demo
             </Button>
 
-            <Button
+            {/* <Button
               render={<a href="blog.html?post=tmo-live-at-cms" />}
               variant="outline"
               className="h-auto rounded-full border-white/30 bg-transparent px-7 py-4 text-[15px] text-white hover:border-white hover:bg-white/10 hover:text-white"
             >
               Read the CMS T&M story
-            </Button> 
+            </Button>  */}
 
           </div>
         </div>

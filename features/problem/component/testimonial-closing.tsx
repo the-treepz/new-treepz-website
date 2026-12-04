@@ -1,6 +1,7 @@
 
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export function TestimonialSection() {
   return (
@@ -58,6 +59,7 @@ export function TestimonialSection() {
 }
 
 export function ClosingSection() {
+  const navigate = useRouter()
   return (
     <section
       id="demo"
@@ -93,7 +95,9 @@ export function ClosingSection() {
         </p>
 
         <Button
-          render={<a href="mailto:marketing@treepz.com" />}
+          onClick={() => {
+           navigate.push("/book-a-demo")
+          }}
           className="h-auto rounded-full bg-[#FFC044] px-[30px] py-[18px] text-[17px] font-semibold text-[#0A0A0A] shadow-[0_0_40px_rgba(255,192,68,0.4)] transition-all duration-300 hover:bg-[#FFCF6B] hover:shadow-[0_0_55px_rgba(255,192,68,0.5)]"
         >
           Book a demo

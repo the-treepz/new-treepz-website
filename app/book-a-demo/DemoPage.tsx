@@ -7,6 +7,8 @@ import DemoDetailsStep, { contactFields, type DemoFormValues } from "./DemoDetai
 import DemoScheduleStep, { type CalendarMode, type MeetingMode } from "./DemoScheduleStep";
 import { dateKey, formatDemoDate, fromDateKey } from "./demo-date";
 import { demoProducts } from "./demo-data";
+import { useRequest } from "@/lib/useRequest";
+import toast from "react-hot-toast";
 
 const contactKeys = contactFields.map((field) => field.key);
 const weekdays = [1, 2, 3, 4, 5, 6, 0];
@@ -164,25 +166,34 @@ export default function DemoPage({ initialProduct }: { initialProduct?: string }
       return;
     }
 
-    const operationDetails = product.fields
-      .map((field) => `${field.label}: ${values[field.key] || "—"}`)
-      .join("\n");
-    const personalDetails = contactFields
-      .map((field) => `${field.label}: ${values[field.key] || "—"}`)
-      .join("\n");
-    const body = [
-      `Product: ${product.name}`,
-      operationDetails,
-      personalDetails,
-      `When: ${selectedDates.map(formatDemoDate).join(", ")}, ${selectedTime} WAT`,
-      `Meeting preference: ${meetingMode ?? "To be agreed"}`,
-      `Notes: ${notes || "—"}`,
-    ].join("\n\n");
-    const subject = encodeURIComponent(`Demo request: ${product.name}`);
-    const emailBody = encodeURIComponent(body);
+useRequest({
+  path: "submit-demo-request",
+  method: "POST",
+  requestType:"json",
+  payload: {
+    full_name:values.full_name,
+    role:values.role,
+    operation_name:values.org.trim(),
+    number_of_riders:values.staff,
+    number_of_vehicle:values.buses,
+    pickup_areas:values.sites,
+    phone:values.phone,
+    work_email:values.work_email,
+    time:selectedTime,
+    dates:selectedDates.join(","),
+    segment:product.group,
+    meta:Object.assign(values,{calendarMode,rangeStart,selectedWeekdays,meetingMode}),
+  },
+  toast:"none"
+}).then((res) => {
+    setRequestReady(res.status);
     setError("");
-    setEmailUrl(`mailto:marketing@treepz.com?subject=${subject}&body=${emailBody}`);
-    setRequestReady(true);
+    if(res.status) {
+      toast.success(res.message);
+    } else {
+      toast.error(res.message);
+    }
+})
   }
 
   function resetRequest() {
@@ -309,7 +320,9 @@ export default function DemoPage({ initialProduct }: { initialProduct?: string }
                 onReset={resetRequest}
               />
             ) : (
-            <form ref={formRef} onSubmit={makeRequest} className="flex flex-col gap-[18px]">
+            <form 
+            ref={formRef}
+             onSubmit={makeRequest} className="flex flex-col gap-[18px]">
               <div className="flex items-center justify-between">
                 <span className="font-[var(--sans)] text-[22px] font-semibold tracking-[-0.02em]">Book your demo</span>
                 <span className="font-[var(--mono)] text-[11px] tracking-[0.14em] text-[#bfd9ff]">

@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import TrustedSection from "./trusted-section";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
   const trackRef = useRef<HTMLElement>(null);
@@ -53,7 +54,7 @@ export default function Hero() {
   );
 
   const imageScale = 1.14 - progress * 0.14;
-
+const navigate = useRouter()
   return (
     <>
       <section
@@ -109,7 +110,9 @@ export default function Hero() {
 
               <div className="flex flex-wrap justify-center gap-2.5">
                 <Button
-                  render={<Link href="/book-a-demo" />}
+                  onClick={() => {
+                    navigate.push("/book-a-demo")
+                  }}
                   className="h-auto rounded-full bg-[#0A0A0A] px-[26px] py-[15px] text-[15px] font-semibold text-white hover:bg-[#222] hover:text-[#FFC044]"
                 >
                   Book a demo

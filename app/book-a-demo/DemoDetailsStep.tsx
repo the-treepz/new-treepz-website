@@ -1,12 +1,14 @@
+import { isValidE164, isValidEmail, validateFullName } from "@/lib/utils";
 import { type DemoField } from "./demo-data";
+import toast from "react-hot-toast";
 
 export type DemoFormValues = Record<string, string>;
 
 export const contactFields: DemoField[] = [
-  { key: "name", label: "Full name", type: "text", placeholder: "e.g. Adaeze Okafor", required: true },
-  { key: "role", label: "Your role", type: "text", placeholder: "e.g. Operations lead" },
-  { key: "phone", label: "Phone", type: "tel", placeholder: "+234" },
-  { key: "email", label: "Work email", type: "email", placeholder: "you@company.com", required: true },
+  { key: "name", label: "Full name", type: "text", placeholder: "e.g. Adaeze Okafor", required: true, maxLength: 120 },
+  { key: "role", label: "Your role", type: "text", placeholder: "e.g. Operations lead", required: true, maxLength: 40 },
+  { key: "phone", label: "Phone", type: "tel", placeholder: "+234", required: true, maxLength: 15 },
+  { key: "email", label: "Work email", type: "email", placeholder: "you@company.com", required: true, maxLength: 120 },
 ];
 
 export default function DemoDetailsStep({
@@ -63,11 +65,41 @@ function FieldGroup({
             <input
               name={field.key}
               type={field.type}
-              value={values[field.key] ?? ""}
-              onChange={(event) => onChange(field.key, event.target.value)}
-              placeholder={field.placeholder}
+              maxLength={field.maxLength}
               required={field.required}
+              value={values[field.key] ?? ""}
+              onChange={(event) => {
+                let value = event.target.value;
+                if(field.type === "number" && isNaN(Number(value)))
+                {
+                  value = "";
+                }
+                
+                onChange(field.key, value)
+              }}
+              placeholder={field.placeholder}
               min={field.type === "number" ? 0 : undefined}
+              onBlur={()=>{
+                if(field.type === "email" && !isValidEmail(values[field.key]))
+                {
+                  onChange(field.key, "")
+                  toast.error("Please enter a valid email address")
+                }
+                else if(field.type === "tel" && !isValidE164(values[field.key]))
+                {
+                  onChange(field.key, "")
+                  toast.error("Please enter a valid phone number")
+                }
+                else if(field.type === "text" && field.label === "Full name")
+                {
+                  const { valid, reason } = validateFullName(values[field.key]);
+                  if(!valid)
+                  {
+                    onChange(field.key, "")
+                    toast.error(reason)
+                  }
+                }
+              }}
               className="h-12 min-w-0 rounded-xl border border-white/[0.12] bg-black/35 px-3.5 text-[15px] text-white outline-none placeholder:text-[#6e6e6a] focus:border-[#ffc044]"
             />
           </label>
