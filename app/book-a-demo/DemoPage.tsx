@@ -185,16 +185,11 @@ useRequest({
     segment:product.group,
     meta:Object.assign(values,{calendarMode,rangeStart,selectedWeekdays,meetingMode}),
   },
-  toast:"none"
+  toast:"all"
 }).then((res) => {
     setLoading(false);
     setRequestReady(res.status);
     setError("");
-    if(res.status) {
-      toast.success(res.message);
-    } else {
-      toast.error(res.message);
-    }
 })
   }
 
