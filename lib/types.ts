@@ -16,3 +16,13 @@ export interface PaginationProps {
     previous: boolean;
     total:number;
 }
+
+export interface DemoReply {
+     messageId:string;
+     subject:string;
+     message:string;
+     senderEmail:string;
+     demoRequestId:string;
+     createdAt:string;
+}
+

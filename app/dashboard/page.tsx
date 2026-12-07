@@ -21,7 +21,7 @@ import {
 import { useRequest } from '@/lib/useRequest';
 import Loading from '../book-a-demo/Loading';
 import Logo from './../../assets/site/logo-white.png';
-import { PaginationProps } from '@/lib/types';
+import { DemoReply, PaginationProps } from '@/lib/types';
 // ==========================================
 // TYPES & INTERFACES
 // ==========================================
@@ -326,7 +326,72 @@ const [loading, setLoading] = useState<boolean>(false);
       }
     });
   };
+const [replies, setReplies] = useState<DemoReply[]>([]);
+const [pagination, setPagination] = useState<PaginationProps>({
+    page: 1,
+    total: 0,
+    itemPerPage: 0,
+    next: false,
+    nextPage: 2,
+    previous: false
+  });
 
+const GetReplyList = (page: number = 1)=>{
+  useRequest.call({
+      path: `admin-get-reply?page=${page}`,
+      method: 'GET',
+      requestType:"json",
+      payload: {},
+      toast:"all"
+    }).then((res) => {
+      setLoading(false);
+      alert(JSON.stringify(res.data));
+      if (res?.data) {
+        if(res.data.list?.length > 0)
+        {
+        setReplies(res.data.list);
+        }else{
+        setReplies([]);
+        setPagination({
+          page: 1,
+          total: 0,
+          itemPerPage: 0,
+          next: false,
+          nextPage: 2,
+          previous: false
+        });
+        }
+
+        if(res.data?.pagination)
+        {
+          setPagination(res.data.pagination);
+        }
+
+       }else{
+        setReplies([]);
+        setPagination({
+          page: 1,
+          total: 0,
+          itemPerPage: 0,
+          next: false,
+          nextPage: 2,
+          previous: false
+        });
+
+        if(String(res?.message).includes("expired") || String(res?.message).includes("Invalid token"))
+        {
+          window.location.href = '/login';
+          localStorage.clear();
+        }
+
+       }
+    });
+}
+useEffect(() => {
+  if (showReplyLogs) {
+    GetReplyList(1);
+  }
+}, [showReplyLogs]);
   
   return (
     <>
@@ -547,36 +612,34 @@ const [loading, setLoading] = useState<boolean>(false);
               </div>
             </form>
           </div>
-            </div>:<div className="p-4 rounded-2xl bg-[#1A1815] border border-white/5 space-y-3">
-                {/* Sent Reply Log */}
-          {request.replies.length > 0 && (
+          </div>:<div className="p-4 rounded-2xl bg-[#1A1815] border border-white/5 space-y-3">
+          {/* Sent Reply Log */}
+          {replies.length > 0 && (
             <div>
               <h3 className="font-mono text-[11px] tracking-[0.18em] uppercase text-emerald-400 mb-3">
-                SENT REPLY LOG ({request.replies.length})
+                SENT REPLY LOG ({replies.length})
               </h3>
               <div className="space-y-3">
-                {request.replies.map((rep, idx) => (
+                {replies.map((rep, idx) => (
                   <div
                     key={idx}
                     className="p-4 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/20 space-y-1.5"
                   >
                     <div className="flex items-center justify-between text-[11px] font-mono text-emerald-400">
                       <span>SENT BY ADMIN</span>
-                      <span>{rep.sentAt}</span>
+                      <span>{rep.senderEmail}</span>
                     </div>
                     <div className="text-xs font-semibold text-white">{rep.subject}</div>
                     <p className="text-xs text-[#D1CFC9] whitespace-pre-line leading-relaxed pt-1">
-                      {rep.body}
+                      {rep.message}
                     </p>
                   </div>
                 ))}
               </div>
             </div>
           )}
-            </div>}
+          </div>}
           </div>
-
-          
         </div>
       </aside>
     </>
@@ -739,6 +802,8 @@ const GetList = (segment: string)=>{
        }
     });
 }
+
+
 useEffect(()=>{
 const user = localStorage.getItem("userData");
 if(user){
@@ -750,6 +815,7 @@ useEffect(() => {
     GetList("all");
   }
 }, [adminUser]);
+
   return (
     <div
       className="min-h-screen flex flex-col text-[#F5F4F0] antialiased selection:bg-[#FFC542] selection:text-[#0D0C0A]"
