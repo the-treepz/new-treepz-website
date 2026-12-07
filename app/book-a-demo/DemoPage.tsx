@@ -167,7 +167,7 @@ export default function DemoPage({ initialProduct }: { initialProduct?: string }
       return;
     }
     setLoading(true);
-useRequest({
+    useRequest.call({
   path: "submit-demo-request",
   method: "POST",
   requestType:"json",

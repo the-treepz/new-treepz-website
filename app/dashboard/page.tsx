@@ -18,7 +18,10 @@ import {
   ArrowUpRight,
   Bus,
 } from 'lucide-react';
-
+import { useRequest } from '@/lib/useRequest';
+import Loading from '../book-a-demo/Loading';
+import Logo from './../../assets/site/logo-white.png';
+import { PaginationProps } from '@/lib/types';
 // ==========================================
 // TYPES & INTERFACES
 // ==========================================
@@ -64,7 +67,7 @@ interface StatusBadgeProps {
 }
 
 interface AdminLoginProps {
-  onLogin: (email: string) => void;
+  onLogin: (data: {email: string;fullName: string}) => void;
 }
 
 interface DetailDrawerProps {
@@ -76,125 +79,6 @@ interface DetailDrawerProps {
   onNotify: (message: string, type?: ToastType) => void;
 }
 
-// ==========================================
-// INITIAL DEMO DATA
-// ==========================================
-const INITIAL_DEMO_REQUESTS: DemoRequest[] = [
-  {
-    id: 'REQ-1048',
-    segment: 'CITIES',
-    operatorName: 'Southwest Coaches',
-    coaches: 40,
-    citiesServed: 'Lagos, Abuja, Benin',
-    weeklyDepartures: 120,
-    fullName: 'Adaeze Okafor',
-    role: 'Operations Lead',
-    phone: '+234 803 412 8890',
-    email: 'adaeze@southwestcoaches.ng',
-    demoSlot: 'Thu, Dec 4 · 2:00 PM WAT',
-    submittedAt: '25 mins ago',
-    status: 'NEW',
-    notes: 'Looking to digitize advance seat booking and cashless terminal manifests across 3 hubs.',
-    replies: [],
-  },
-  {
-    id: 'REQ-1047',
-    segment: 'PARKS',
-    operatorName: 'Jibowu Express Terminal',
-    coaches: 65,
-    citiesServed: 'Lagos, Ibadan, Ilorin, Akure',
-    weeklyDepartures: 240,
-    fullName: 'Tunde Bakare',
-    role: 'Terminal Manager',
-    phone: '+234 809 771 2304',
-    email: 'tbakare@jibowuexpress.com',
-    demoSlot: 'Fri, Dec 5 · 11:00 AM WAT',
-    submittedAt: '2 hours ago',
-    status: 'NEW',
-    notes: 'Need automated passenger manifests and POS reconciliation for boarding gates.',
-    replies: [],
-  },
-  {
-    id: 'REQ-1046',
-    segment: 'CAMPUSES',
-    operatorName: 'Unilag Shuttle Fleet',
-    coaches: 18,
-    citiesServed: 'Akoka Campus, Yaba, Sabo',
-    weeklyDepartures: 450,
-    fullName: 'Dr. Chinedu Eze',
-    role: 'Transport Committee Chair',
-    phone: '+234 706 554 9012',
-    email: 'c.eze@campusmobility.edu.ng',
-    demoSlot: 'Fri, Dec 5 · 3:30 PM WAT',
-    submittedAt: '5 hours ago',
-    status: 'REPLIED',
-    notes: 'Interested in student tap-to-pay cards and live shuttle dispatch tracking.',
-    replies: [
-      {
-        sentAt: 'Yesterday · 4:15 PM',
-        subject: 'Your TransitOps Campus Demo — Confirmed for Friday',
-        body: 'Hi Dr. Chinedu,\n\nThank you for booking a demo for Unilag Shuttle Fleet. We have confirmed your session for Friday, Dec 5 at 3:30 PM WAT and will showcase our student cashless pass workflow.',
-      },
-    ],
-  },
-  {
-    id: 'REQ-1045',
-    segment: 'COMPANIES',
-    operatorName: 'Lekki Tech Corridor Transit',
-    coaches: 24,
-    citiesServed: 'Lekki Phase 1, Victoria Island, Ikeja',
-    weeklyDepartures: 160,
-    fullName: 'Zainab Abdullahi',
-    role: 'Head of People & Workplace',
-    phone: '+234 812 300 4419',
-    email: 'zainab@lekkicorridor.io',
-    demoSlot: 'Mon, Dec 8 · 10:00 AM WAT',
-    submittedAt: '1 day ago',
-    status: 'NEW',
-    notes: 'Managing daily staff commute buses for 1,200 employees with seat reservation.',
-    replies: [],
-  },
-  {
-    id: 'REQ-1044',
-    segment: 'SCHOOLS',
-    operatorName: 'Greensprings Fleet Services',
-    coaches: 32,
-    citiesServed: 'Lekki, Anthony, Ikoyi',
-    weeklyDepartures: 320,
-    fullName: 'Mrs. Folake Adeyemi',
-    role: 'Fleet Coordinator',
-    phone: '+234 802 918 3340',
-    email: 'f.adeyemi@greenspringsfleet.ng',
-    demoSlot: 'Tue, Dec 9 · 1:00 PM WAT',
-    submittedAt: '2 days ago',
-    status: 'REPLIED',
-    notes: 'Parent manifest notifications and verified student boarding logs.',
-    replies: [
-      {
-        sentAt: '2 days ago · 5:40 PM',
-        subject: 'Demo Confirmation: Greensprings Fleet Services',
-        body: 'Hello Mrs. Adeyemi,\n\nWe look forward to walking you through our school manifest & parent check-in system on Tuesday at 1:00 PM WAT.',
-      },
-    ],
-  },
-  {
-    id: 'REQ-1043',
-    segment: 'CITIES',
-    operatorName: 'Eastern Horizon Motors',
-    coaches: 55,
-    citiesServed: 'Enugu, Onitsha, Port Harcourt, Abuja',
-    weeklyDepartures: 185,
-    fullName: 'Emeka Nwosu',
-    role: 'Managing Director',
-    phone: '+234 805 612 7781',
-    email: 'emeka@easternhorizon.ng',
-    demoSlot: 'Wed, Dec 10 · 11:30 AM WAT',
-    submittedAt: '2 days ago',
-    status: 'NEW',
-    notes: 'Want to replace paper waybills with digital manifests across all eastern terminals.',
-    replies: [],
-  },
-];
 
 const CATEGORIES: CategoryFilter[] = ['ALL', 'CITIES', 'PARKS', 'CAMPUSES', 'SCHOOLS', 'COMPANIES'];
 
@@ -226,24 +110,32 @@ function AdminLogin({ onLogin }: AdminLoginProps) {
   const [password, setPassword] = useState<string>('');
   const [showPassword, setShowPassword] = useState<boolean>(false);
   const [error, setError] = useState<string>('');
-
-  const handleAutoFill = (): void => {
-    setEmail('');
-    setPassword('');
-    setError('');
-  };
-
+  const [loading, setLoading] = useState<boolean>(false);
+  
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     const trimmedEmail = email.trim();
     const trimmedPassword = password.trim();
-
-    if (trimmedEmail && trimmedPassword.length >= 4) {
-      setError('');
-    //   onLogin(trimmedEmail);
-    } else {
-      setError('Please enter a valid admin email and password (min 4 characters).');
-    }
+    setLoading(true);
+    useRequest.call({
+      path: 'admin-login',
+      method: 'POST',
+      requestType:"json",
+      payload: {
+        email: trimmedEmail,
+        password: trimmedPassword,
+      },
+      toast:"all"
+    }).then((res) => {
+      setLoading(false);
+      if (res?.data?.accessToken) {
+        localStorage.setItem('adminAccessToken', res?.data?.accessToken);
+        localStorage.setItem('userData', JSON.stringify(res?.data));
+        onLogin(res.data);
+      } else {
+        setError(res?.data?.message);
+      } 
+    });
   };
 
   return (
@@ -331,8 +223,9 @@ function AdminLogin({ onLogin }: AdminLoginProps) {
 
           <button
             type="submit"
-            className="w-full bg-[#FFC542] hover:bg-[#FFD05B] text-[#0D0C0A] font-semibold text-sm py-3.5 px-6 rounded-full shadow-[0_0_24px_-4px_rgba(255,197,66,0.35)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer mt-2"
+            className="w-full bg-[#FFC542] gap-2 flex items-center justify-center hover:bg-[#FFD05B] text-[#0D0C0A] font-semibold text-sm py-3.5 px-6 rounded-full shadow-[0_0_24px_-4px_rgba(255,197,66,0.35)] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer mt-2"
           >
+            {loading && <Loading />}
             <span>Access Dashboard</span>
             <ArrowRight className="w-4 h-4 stroke-[2.2]" />
           </button>
@@ -350,14 +243,13 @@ function DetailDrawer({
   isOpen,
   focusReply,
   onClose,
-  onSendReply,
   onNotify,
 }: DetailDrawerProps) {
   const [subject, setSubject] = useState<string>('');
   const [body, setBody] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
   const bodyTextareaRef = useRef<HTMLTextAreaElement | null>(null);
-
+  const [showReplyLogs, setShowReplyLogs] = useState<boolean>(false);
   // Sync email composer fields whenever the active request changes
   useEffect(() => {
     if (request) {
@@ -405,17 +297,30 @@ function DetailDrawer({
     onNotify(`Copied ${request.email} to clipboard`, 'neutral');
     setTimeout(() => setCopied(false), 2000);
   };
-
+const [loading, setLoading] = useState<boolean>(false);
   const handleReplySubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault();
     if (!subject.trim() || !body.trim()) return;
-    onSendReply(request.id, subject.trim(), body.trim());
+    setLoading(true);
+    useRequest.call({
+      path: '/sendReply',
+      method: 'POST',
+      payload: {
+        requestId: request.id,
+        subject: subject.trim(),
+        body: body.trim(),
+      },
+      toast:"all"
+    }).then((res) => {
+      setLoading(false);
+      if(res.status)
+      {
+      setShowReplyLogs(true);
+      }
+    });
   };
 
-  const mailtoHref = `mailto:${request.email}?subject=${encodeURIComponent(
-    subject
-  )}&body=${encodeURIComponent(body)}`;
-
+  
   return (
     <>
       {/* Backdrop */}
@@ -508,10 +413,23 @@ function DetailDrawer({
 
           {/* Decision Maker Details */}
           <div>
-            <h3 className="font-mono text-[11px] tracking-[0.18em] uppercase text-[#9E9B93] mb-3">
-              DECISION MAKER DETAILS
-            </h3>
-            <div className="p-4 rounded-2xl bg-[#1A1815] border border-white/5 space-y-3">
+            <div className="flex items-center gap-2 mb-3">
+              <button
+              onClick={() => setShowReplyLogs(false)}
+              type="button"
+              className={`cursor-pointer px-2.5 py-1.5 rounded-lg ${showReplyLogs ? 'bg-[#211F1B] text-[#D1CFC9]' : 'bg-[#e59305] text-black'} border border-white/10  text-[11px] font-mono  flex items-center gap-1.5 cursor-pointer transition-colors`}
+              >
+                DECISION MAKER DETAILS
+              </button>
+               <button
+               onClick={() => setShowReplyLogs(true)}
+               type="button"
+               className={`cursor-pointer px-2.5 py-1.5 rounded-lg ${!showReplyLogs ? 'bg-[#211F1B] text-[#D1CFC9]' : 'bg-[#e59305] text-black'}  border border-white/10 text-[11px] font-mono  flex items-center gap-1.5 cursor-pointer transition-colors`}
+               >
+                Reply Logs
+              </button>
+            </div>
+            {!showReplyLogs ?<div className="p-4 rounded-2xl bg-[#1A1815] border border-white/5 space-y-3">
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-sm font-semibold text-white">{request.fullName}</div>
@@ -540,35 +458,6 @@ function DetailDrawer({
                   <span>{request.phone}</span>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Sent Reply Log */}
-          {request.replies.length > 0 && (
-            <div>
-              <h3 className="font-mono text-[11px] tracking-[0.18em] uppercase text-emerald-400 mb-3">
-                SENT REPLY LOG ({request.replies.length})
-              </h3>
-              <div className="space-y-3">
-                {request.replies.map((rep, idx) => (
-                  <div
-                    key={idx}
-                    className="p-4 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/20 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between text-[11px] font-mono text-emerald-400">
-                      <span>SENT BY ADMIN</span>
-                      <span>{rep.sentAt}</span>
-                    </div>
-                    <div className="text-xs font-semibold text-white">{rep.subject}</div>
-                    <p className="text-xs text-[#D1CFC9] whitespace-pre-line leading-relaxed pt-1">
-                      {rep.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Email Reply Composer */}
           <div className="pt-3 border-t border-white/10">
             <div className="flex items-center justify-between mb-3">
@@ -633,25 +522,54 @@ function DetailDrawer({
               </div>
 
               <div className="flex items-center justify-between pt-1">
-                <a
-                  href={mailtoHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-xs text-[#9E9B93] hover:text-[#FFC542] underline underline-offset-4 transition-colors"
+                <div
+                   className="inline-flex items-center gap-1 text-xs text-[#9E9B93] hover:text-[#FFC542] underline underline-offset-4 transition-colors"
                 >
-                  <span>Open in default mail app</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                 
+                </div>
                 <button
                   type="submit"
-                  className="bg-[#FFC542] hover:bg-[#FFD05B] text-[#0D0C0A] font-semibold text-sm py-2.5 px-6 rounded-full shadow-[0_0_24px_-4px_rgba(255,197,66,0.35)] transition-all flex items-center gap-2 cursor-pointer"
+                  className="bg-[#FFC542] flex items-center gap-2 hover:bg-[#FFD05B] text-[#0D0C0A] font-semibold text-sm py-2.5 px-6 rounded-full shadow-[0_0_24px_-4px_rgba(255,197,66,0.35)] transition-all flex items-center gap-2 cursor-pointer"
                 >
+                  {loading && <Loading />}
+                  <span className="flex items-center gap-1">
                   <span>Send Reply</span>
                   <Send className="w-3.5 h-3.5 stroke-[2.2]" />
+                  </span>
                 </button>
               </div>
             </form>
           </div>
+            </div>:<div className="p-4 rounded-2xl bg-[#1A1815] border border-white/5 space-y-3">
+                {/* Sent Reply Log */}
+          {request.replies.length > 0 && (
+            <div>
+              <h3 className="font-mono text-[11px] tracking-[0.18em] uppercase text-emerald-400 mb-3">
+                SENT REPLY LOG ({request.replies.length})
+              </h3>
+              <div className="space-y-3">
+                {request.replies.map((rep, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-emerald-500/[0.06] border border-emerald-500/20 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between text-[11px] font-mono text-emerald-400">
+                      <span>SENT BY ADMIN</span>
+                      <span>{rep.sentAt}</span>
+                    </div>
+                    <div className="text-xs font-semibold text-white">{rep.subject}</div>
+                    <p className="text-xs text-[#D1CFC9] whitespace-pre-line leading-relaxed pt-1">
+                      {rep.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+            </div>}
+          </div>
+
+          
         </div>
       </aside>
     </>
@@ -661,9 +579,9 @@ function DetailDrawer({
 // ==========================================
 // MAIN APP COMPONENT
 // ==========================================
-export default function App() {
-  const [adminUser, setAdminUser] = useState<string | null>(null);
-  const [requests, setRequests] = useState<DemoRequest[]>(INITIAL_DEMO_REQUESTS);
+export default function DashboardPage() {
+  const [adminUser, setAdminUser] = useState<{email: string;fullName: string} | null>(null);
+  const [requests, setRequests] = useState<DemoRequest[]>([]);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
@@ -686,7 +604,7 @@ export default function App() {
 
   // Filtered list
   const filteredRequests = useMemo<DemoRequest[]>(() => {
-    return requests.filter((req) => {
+    return requests?.filter((req) => {
       const matchesCat = activeCategory === 'ALL' || req.segment === activeCategory;
       const matchesStatus = statusFilter === 'ALL' || req.status === statusFilter;
       const q = searchQuery.toLowerCase();
@@ -703,9 +621,9 @@ export default function App() {
 
   // Stats
   const stats = useMemo<{ total: number; pending: number; replied: number }>(() => {
-    const total = requests.length;
-    const pending = requests.filter((r) => r.status === 'NEW').length;
-    const replied = requests.filter((r) => r.status === 'REPLIED').length;
+    const total = requests?.length || 0;
+    const pending = requests?.filter((r) => r.status === 'NEW').length || 0;
+    const replied = requests?.filter((r) => r.status === 'REPLIED').length || 0;
     return { total, pending, replied };
   }, [requests]);
 
@@ -715,8 +633,8 @@ export default function App() {
   );
 
   // Handlers
-  const handleLogin = (email: string): void => {
-    setAdminUser(email);
+  const handleLogin = (data: {email: string;fullName: string}): void => {
+    setAdminUser(data);
     addToast('Welcome back to the Admin Console', 'success');
   };
 
@@ -736,6 +654,7 @@ export default function App() {
     setIsDrawerOpen(false);
   };
 
+const [loading, setLoading] = useState<boolean>(false);
   const handleSendReply = (id: string, subject: string, body: string): void => {
     setRequests((prev) =>
       prev.map((req) => {
@@ -760,6 +679,40 @@ export default function App() {
     }
   };
 
+const [pagination, setPagination] = useState<PaginationProps>({
+    page: 1,
+    total: 0,
+    itemPerPage: 0,
+    next: false,
+    nextPage: 2,
+    previous: false
+  });
+const GetList = (segment: string)=>{
+  useRequest.call({
+      path: `get-demo-list?segment=${segment}`,
+      method: 'GET',
+      requestType:"json",
+      payload: {},
+      toast:"all"
+    }).then((res) => {
+      setLoading(false);
+      if (res?.data) {
+        setRequests(res.data.list);
+        setPagination(res.data.pagination);
+       }
+    });
+}
+useEffect(()=>{
+const user = localStorage.getItem("userData");
+if(user){
+  setAdminUser(JSON.parse(user));
+}
+},[])
+useEffect(() => {
+  if (adminUser) {
+    GetList("all");
+  }
+}, [adminUser]);
   return (
     <div
       className="min-h-screen flex flex-col text-[#F5F4F0] antialiased selection:bg-[#FFC542] selection:text-[#0D0C0A]"
@@ -800,23 +753,16 @@ export default function App() {
           <header className="sticky top-0 z-30 bg-[#0D0C0A]/85 backdrop-blur-md border-b border-white/10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-xl bg-[#FFC542] flex items-center justify-center text-[#0D0C0A] font-bold shadow-[0_0_24px_-4px_rgba(255,197,66,0.35)]">
-                  <Bus className="w-4 h-4 stroke-[2.3]" />
-                </div>
+                  <img src={Logo.src} alt="Treepz" className=" h-6" />
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-sm sm:text-base tracking-tight text-white">
-                    TransitOps
-                  </span>
-                  <span className="hidden sm:inline-block font-mono text-[10px] tracking-[0.18em] uppercase px-2 py-0.5 rounded-full bg-[#FFC542]/15 text-[#FFC542] border border-[#FFC542]/20">
-                    DEMO INBOX
-                  </span>
+                 
                 </div>
               </div>
 
               <div className="flex items-center gap-3">
                 <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#141311] border border-white/10 text-xs text-[#9E9B93]">
                   <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                  <span className="font-mono text-[11px]">{adminUser}</span>
+                  <span className="font-mono text-[11px]">{adminUser.fullName}</span>
                 </div>
                 <button
                   type="button"
@@ -836,7 +782,7 @@ export default function App() {
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
                 <div className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#FFC542] font-semibold mb-1.5">
-                  02 &middot; OPERATOR PIPELINE
+                 Admin Dashboard
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
                   Demo Requests
@@ -884,7 +830,10 @@ export default function App() {
                     <button
                       type="button"
                       key={category}
-                      onClick={() => setActiveCategory(category)}
+                      onClick={() => {
+                        setActiveCategory(category);
+                        GetList(String(category).toLowerCase());
+                      }}
                       className={`px-4 py-1.5 rounded-full font-mono text-[11px] tracking-[0.14em] uppercase transition-all whitespace-nowrap cursor-pointer ${
                         isActive
                           ? 'bg-[#FFC542] text-[#0D0C0A] font-semibold'
@@ -941,6 +890,7 @@ export default function App() {
                     <table className="w-full text-left border-collapse">
                       <thead>
                         <tr className="border-b border-white/10 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9E9B93] bg-[#0D0C0A]/50">
+                          <th className="py-4 px-6">#</th>
                           <th className="py-4 px-6">Operator &amp; Segment</th>
                           <th className="py-4 px-4">Fleet &amp; Routes</th>
                           <th className="py-4 px-4">Contact Person</th>
@@ -950,20 +900,23 @@ export default function App() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-white/5 text-sm">
-                        {filteredRequests.map((req) => (
+                        {filteredRequests.map((req, index) => (
                           <tr
-                            key={req.id}
+                            key={index}
                             onClick={() => handleOpenDrawer(req.id, false)}
                             className="hover:bg-white/[0.025] transition-colors group cursor-pointer"
                           >
+                             <td className="py-4 px-6">
+                             <span className="font-mono text-[11px] text-[#68645E]">
+                                  {index + 1}
+                                </span>
+                            </td>
                             <td className="py-4 px-6">
                               <div className="flex items-center gap-2 mb-1">
                                 <span className="font-mono text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-md bg-[#211F1B] text-[#FFC542] border border-white/10 font-semibold">
                                   {req.segment}
                                 </span>
-                                <span className="font-mono text-[11px] text-[#68645E]">
-                                  {req.id}
-                                </span>
+                                
                               </div>
                               <div className="font-semibold text-white group-hover:text-[#FFC542] transition-colors">
                                 {req.operatorName}

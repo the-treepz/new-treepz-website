@@ -81,7 +81,7 @@ export function request(options: UseRequestOptions): Promise<APIResponse> {
     headers["content-type"] = "application/json";
   }
   if (token) {
-    headers.token = String(token).replace(/"/g, "");
+    headers["Authorization"] = `Bearer ${String(token).replace(/"/g, "")}`;
   }
 
   let body: FormData | string | undefined;
@@ -162,7 +162,9 @@ export function request(options: UseRequestOptions): Promise<APIResponse> {
 
 
 
-export const useRequest = request;
+export const useRequest = {
+  call: request
+};
 
 export const ShowMessage = (
   message: string,
