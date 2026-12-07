@@ -7,7 +7,7 @@ import { Toaster } from "react-hot-toast";
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata = {
-  title: "Technology for Ground Transportation Operators | Treepz",
+  title: "Treepz",
   description:
     "Treepz builds the technology that powers ground transportation: ticketing, cashless payment and trip records for parks, campuses, schools, companies and interstate operators.",
 };
