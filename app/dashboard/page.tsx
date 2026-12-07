@@ -317,6 +317,12 @@ const [loading, setLoading] = useState<boolean>(false);
       if(res.status)
       {
       setShowReplyLogs(true);
+      }else{
+        if(String(res?.message).includes("expired") || String(res?.message).includes("Invalid token"))
+        {
+          localStorage.clear();
+          window.location.href = '/login';
+        }
       }
     });
   };
@@ -606,7 +612,6 @@ export default function DashboardPage() {
   // Filtered list
   const filteredRequests = useMemo<DemoRequest[]>(() => {
     return requests?.filter((req) => {
-      const matchesCat = activeCategory === 'ALL' || req.segment === activeCategory;
       const matchesStatus = statusFilter === 'ALL' || req.status === statusFilter;
       const q = searchQuery.toLowerCase();
       const matchesSearch =
@@ -616,9 +621,9 @@ export default function DashboardPage() {
         req.citiesServed.toLowerCase().includes(q) ||
         req.email.toLowerCase().includes(q) ||
         req.id.toLowerCase().includes(q);
-      return matchesCat && matchesStatus && matchesSearch;
+      return matchesStatus && matchesSearch;
     });
-  }, [requests, activeCategory, statusFilter, searchQuery]);
+  }, [requests, statusFilter, searchQuery]);
 
   // Stats
   const stats = useMemo<{ total: number; pending: number; replied: number }>(() => {
@@ -643,6 +648,7 @@ export default function DashboardPage() {
     setIsDrawerOpen(false);
     setAdminUser(null);
     addToast('Signed out of admin session', 'neutral');
+    localStorage.clear();
   };
 
   const handleOpenDrawer = (id: string, shouldFocusReply = false): void => {
@@ -698,8 +704,38 @@ const GetList = (segment: string)=>{
     }).then((res) => {
       setLoading(false);
       if (res?.data) {
+        if(res.data.list?.length > 0)
+        {
         setRequests(res.data.list);
-        setPagination(res.data.pagination);
+        }else{
+           setRequests([]);
+        setPagination({
+          page: 1,
+          total: 0,
+          itemPerPage: 0,
+          next: false,
+          nextPage: 2,
+          previous: false
+        });
+        }
+        if(res.data?.pagination)
+        {
+          setPagination(res.data.pagination);
+        }
+       }else{
+        setRequests([]);
+        setPagination({
+          page: 1,
+          total: 0,
+          itemPerPage: 0,
+          next: false,
+          nextPage: 2,
+          previous: false
+        });
+        if(String(res?.message).includes("expired") || String(res?.message).includes("Invalid token"))
+        {
+          handleLogout();
+        }
        }
     });
 }
@@ -744,7 +780,6 @@ useEffect(() => {
           </div>
         ))}
       </div>
-
       {/* View Switcher: Login vs Dashboard */}
       {!adminUser ? (
         <AdminLogin onLogin={handleLogin} />
@@ -916,7 +951,6 @@ useEffect(() => {
                                 <span className="font-mono text-[10px] tracking-[0.14em] uppercase px-2 py-0.5 rounded-md bg-[#211F1B] text-[#FFC542] border border-white/10 font-semibold">
                                   {req.segment}
                                 </span>
-                                
                               </div>
                               <div className="font-semibold text-white group-hover:text-[#FFC542] transition-colors">
                                 {req.operatorName}

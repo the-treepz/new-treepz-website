@@ -156,6 +156,7 @@ export function request(options: UseRequestOptions): Promise<APIResponse> {
           );
         }
       }
+      
       resolve(res as APIResponse);
     }).catch((error: unknown) => {
         if (loadingToastId) {
