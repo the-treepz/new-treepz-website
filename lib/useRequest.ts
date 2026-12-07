@@ -124,19 +124,30 @@ export function request(options: UseRequestOptions): Promise<APIResponse> {
       if (loadingToastId) {
         toast.dismiss(loadingToastId);
       }
-      if (!res.status) {
         
       if (toastMode === "all") {
         const successMessage = options.toastSuccessMessage || res.message;
         if (successMessage) {
+          if(!res.status)
+        {
+          toast.error(successMessage);
+        }else{
           toast.success(successMessage);
         }
+        }
       }else if (toastMode !== "none") {
+        if(!res.status)
+        {
           toast.error(
             options.toastErrorMessage || res.message || "Request failed."
           );
+        }else{
+          toast.success(
+            options.toastSuccessMessage || res.message || "Request successful."
+          );
+        }
       } 
-    }
+
       if (res?.status && res?.data && (res.data as any).accessToken) {
         if (typeof window !== "undefined") {
           window.localStorage.setItem(

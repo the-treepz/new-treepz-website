@@ -303,13 +303,14 @@ const [loading, setLoading] = useState<boolean>(false);
     if (!subject.trim() || !body.trim()) return;
     setLoading(true);
     useRequest.call({
-      path: '/sendReply',
+      path: 'admin-reply',
       method: 'POST',
       payload: {
         requestId: request.id,
         subject: subject.trim(),
         body: body.trim(),
       },
+      requestType:"json",
       toast:"all"
     }).then((res) => {
       setLoading(false);
@@ -903,7 +904,6 @@ useEffect(() => {
                         {filteredRequests.map((req, index) => (
                           <tr
                             key={index}
-                            onClick={() => handleOpenDrawer(req.id, false)}
                             className="hover:bg-white/[0.025] transition-colors group cursor-pointer"
                           >
                              <td className="py-4 px-6">
