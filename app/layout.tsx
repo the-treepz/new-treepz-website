@@ -9,7 +9,7 @@ const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 export const metadata = {
   title: "Treepz",
   description:
-    "Treepz builds the technology that powers ground transportation: ticketing, cashless payment and trip records for parks, campuses, schools, companies and interstate operators.",
+    "Treepz builds the technology that powers ground transportation : ticketing, cashless payment and trip records for parks, campuses, schools, companies and interstate operators.",
 };
 
 export default function RootLayout({ 
