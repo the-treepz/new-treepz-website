@@ -18,8 +18,7 @@ export function TestimonialSection() {
         <img
           src="/assets/site/testimonial-park.png"
           alt="Drivers seated at the CMS T&M launch"
-          sizes="100vw"
-          className="object-cover object-[50%_35%] opacity-[0.55]"
+          className="object-cover object-[50%_35%] opacity-[0.55] w-[100%]"
         />
       </div>
 
