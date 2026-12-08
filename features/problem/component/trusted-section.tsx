@@ -34,7 +34,7 @@ const TrustedSection = () => {
                 width={1600}
                 height={1004}
                 sizes="560px"
-                className="h-full w-auto max-w-full object-contain opacity-70 duration-500 hover:opacity-100 hover:grayscale-0"
+                className="h-full w-full object-contain opacity-70 duration-500 hover:opacity-100 hover:grayscale-0"
               />
             </div>
           ))}

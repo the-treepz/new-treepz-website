@@ -14,8 +14,8 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#1a1a1a] bg-[#0a0a0a] px-[clamp(20px,5vw,72px)] pb-10 pt-[72px] text-white">
-      <div className="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] gap-x-10 gap-y-8">
-        <div className="col-span-full flex min-w-0 max-w-[420px] flex-col gap-4">
+         <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-1 gap-2">
           <img
             src="/assets/site/logo-white.png"
             alt="Treepz"
@@ -36,12 +36,12 @@ export default function Footer() {
           </a>
         </div>
 
-        <div className="flex flex-col gap-2.5 text-sm">
+        <div className="grid grid-cols-1 gap-2">
           <span className="mb-1 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#8a8a86]">
             PRODUCTS
           </span>
 
-          {products.map((product) => (
+          {products.map((product,index) => (<div  key={index}>
             <Link
               key={product.slug}
               className="text-[#d8d8d4] hover:text-[#ffc044]"
@@ -49,17 +49,19 @@ export default function Footer() {
             >
               {product.name}
             </Link>
+            </div>
           ))}
         </div>
 
-        <div className="flex flex-col gap-2.5 text-sm">
-          <span className="mb-1 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#8a8a86]">
+        <div className="grid grid-cols-1 gap-2">
+          <div className="mb-1 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#8a8a86]">
             COMPANY
-          </span>
-
-          {companyLinks.map((item) => (
-            <Link
+          </div>
+          {companyLinks.map((item) => (<div 
               key={item.name}
+          
+          >
+            <Link
               href={item.href}
               className="text-[#d8d8d4] hover:text-[#ffc044]"
               target={item.external ? "_blank" : undefined}
@@ -67,29 +69,35 @@ export default function Footer() {
             >
               {item.name}
             </Link>
+            </div>
           ))}
-
+          <div >
           <Link
             className="text-[#d8d8d4] hover:text-[#ffc044]"
             href="/problem-we-solve"
           >
             The problem we solve
           </Link>
-
+        </div>
+        <div >
           <a
             className="text-[#d8d8d4] hover:text-[#ffc044]"
             href="mailto:marketing@treepz.com"
           >
             Contact
           </a>
-
-          <span className="mb-1 mt-1.5 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#8a8a86]">
+          </div>
+        </div>
+        
+        <div className="grid grid-cols-1 gap-2">
+          <div className="mb-1 mt-1.5 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#8a8a86]">
             SOCIAL
-          </span>
+          </div>
 
-          {socialLinks.map((item) => (
-            <a
+          {socialLinks.map((item) => (<div
               key={item.name}
+          >
+            <a
               className="text-[#d8d8d4] hover:text-[#ffc044]"
               href={item.href}
               target="_blank"
@@ -97,10 +105,10 @@ export default function Footer() {
             >
               {item.name}
             </a>
+            </div>
           ))}
         </div>
-      </div>
-
+        </div>
       <div className="mx-auto mt-14 flex max-w-[1280px] flex-wrap justify-between gap-4 border-t border-[#1a1a1a] pt-6 font-[var(--mono)] text-[11px] tracking-[0.12em] text-[#8a8a86]">
         <span>©{currentYear ?? ""} TREEPZ</span>
 
