@@ -270,7 +270,7 @@ export default function DemoPage({ initialProduct }: { initialProduct?: string }
                   type="button"
                   aria-pressed={slug === item.slug}
                   onClick={() => chooseProduct(item.slug)}
-                  className={`cursor-pointer rounded-xl border-0 px-3 py-2.5 font-[var(--mono)] text-[11px] tracking-[0.14em] transition-colors duration-500 ${
+                  className={`cursor-pointer rounded-xl border-0 px-2 py-2 font-[var(--mono)] text-[11px] tracking-[0.14em] transition-colors duration-500 ${
                     slug === item.slug ? "bg-[#ffc044] text-[#0a0a0a]" : "bg-transparent text-[#d8d8d4] hover:text-white"
                   }`}
                 >
