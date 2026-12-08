@@ -15,11 +15,9 @@ export function TestimonialSection() {
         data-parallax="0.12"
         className="absolute -top-[12%] left-0 h-[124%] w-full"
       >
-        <Image
+        <img
           src="/assets/site/testimonial-park.png"
           alt="Drivers seated at the CMS T&M launch"
-          fill
-          priority={false}
           sizes="100vw"
           className="object-cover object-[50%_35%] opacity-[0.55]"
         />

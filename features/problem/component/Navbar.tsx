@@ -126,12 +126,11 @@ export default function Navbar() {
             className="flex items-center text-inherit"
             aria-label="Treepz home"
           >
-            <Image
+            <img
               src={logo}
               alt="Treepz"
               width={120}
               height={22}
-              priority
               className="block h-[22px] w-auto"
             />
           </Link>
@@ -256,7 +255,7 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="fixed inset-0 z-[60] flex flex-col gap-1.5 overflow-auto bg-[#0a0a0a] p-6 text-white" role="dialog" aria-label="Menu">
           <div className="mb-5 flex items-center justify-between">
-            <Image
+            <img
               src="/assets/site/logo-white.png"
               alt="Treepz"
               width={120}

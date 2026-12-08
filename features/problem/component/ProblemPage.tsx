@@ -131,12 +131,11 @@ function Dashboard() {
     <div className="absolute inset-5 flex translate-y-0 scale-100 flex-col gap-3 text-white sm:inset-8">
       <Card className="border-white/10 bg-white/5 text-white backdrop-blur-xl">
       <CardContent className="flex items-center justify-between p-4">
-  <Image
+  <img
     src="/assets/site/logo-white.png"
     alt="Treepz"
     width={120}
     height={16}
-    priority
     className="h-4 w-auto"
   />
 

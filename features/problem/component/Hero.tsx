@@ -68,11 +68,9 @@ const navigate = useRouter()
         <div className="sticky top-0 h-svh w-full overflow-hidden bg-[#E9A565]">
 
           {/* Background image */}
-          <Image
+          <img
             src="/assets/site/hero.jpg"
             alt="A white Treepz bus on a Lagos lagoon road at sunset, with the Lekki-Ikoyi bridge in the distance"
-            fill
-            priority
             sizes="100vw"
             className="absolute inset-0 z-0 object-cover object-[50%_100%] will-change-transform"
             style={{

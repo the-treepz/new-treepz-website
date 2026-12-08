@@ -16,7 +16,7 @@ export default function Footer() {
     <footer className="border-t border-[#1a1a1a] bg-[#0a0a0a] px-[clamp(20px,5vw,72px)] pb-10 pt-[72px] text-white">
       <div className="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] gap-x-10 gap-y-8">
         <div className="col-span-full flex min-w-0 max-w-[420px] flex-col gap-4">
-          <Image
+          <img
             src="/assets/site/logo-white.png"
             alt="Treepz"
             width={120}

@@ -28,7 +28,7 @@ const TrustedSection = () => {
               key={`${index}`}
               className="relative flex h-24px w-36 shrink-0 items-center justify-center sm:h-16 sm:w-44"
             >
-              <Image
+              <img
                 src={logo}
                 alt={`Trusted company ${index % logos.length + 1}`}
                 width={1600}
