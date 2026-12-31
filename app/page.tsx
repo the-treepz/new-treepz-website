@@ -163,24 +163,17 @@ export default function Home() {
   return (
     <main ref={rootRef}>
       <Navbar />
-
       {/* Hero section goes here */}
       <Hero />
-
       {/* Roles section goes here */}
       <EveryRole />
-
       <Products />
-
       {/* Globe section goes here */}
       <Globe />
-
       {/* Testimonial section goes here */}
       <TestimonialSection />
-
       {/* Closing CTA section goes here */}
       <ClosingSection />
-
       {/* Footer goes here */}
       <Footer />
     </main>

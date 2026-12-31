@@ -1,6 +1,5 @@
 
 import { logos } from "@/data/siteData";
-import Image from "next/image";
 
 const TrustedSection = () => {
   return (
@@ -23,7 +22,7 @@ const TrustedSection = () => {
 
         <div className="logo-marquee flex w-max items-center gap-12 sm:gap-6 lg:gap-2">
 
-          {[...logos, ...logos].map((logo, index) => (
+          {logos.map((logo, index) => (
             <div
               key={`${index}`}
               className="relative flex h-24px w-36 shrink-0 items-center justify-center sm:h-16 sm:w-44"

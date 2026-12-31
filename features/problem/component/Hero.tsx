@@ -69,7 +69,7 @@ const navigate = useRouter()
 
           {/* Background image */}
           <img
-            src="/assets/site/hero.jpg"
+            src="/assets/site/hero-crossing.jpg"
             alt="A white Treepz bus on a Lagos lagoon road at sunset, with the Lekki-Ikoyi bridge in the distance"
             sizes="100vw"
             className="absolute inset-0 z-0 object-cover object-[50%_100%] will-change-transform"
@@ -84,10 +84,9 @@ const navigate = useRouter()
 
           {/* Hero content */}
           <div className="absolute inset-x-0 top-[clamp(84px,12vh,160px)] z-20 flex flex-col items-center gap-[clamp(16px,2.6vh,28px)] px-6 text-center">
-
             <h1
               data-hero-h1
-              className="max-w-[1200px] font-display text-[clamp(38px,min(6.6vw,10vh),108px)] font-semibold leading-[0.96] tracking-[-0.045em] text-[#0A0A0A] [text-wrap:balance]"
+              className="max-w-[1200px] mt-[120px] font-display text-[clamp(38px,min(6.6vw,10vh),108px)] font-semibold leading-[0.96] tracking-[-0.045em] text-white [text-wrap:balance]"
             >
               Made for the people who move people
             </h1>
@@ -101,9 +100,8 @@ const navigate = useRouter()
                 transform: `translateY(${(1 - subtitleOpacity) * 16}px)`,
               }}
             >
-              <p className="text-[clamp(15px,min(1.3vw,2.2vh),18px)] leading-[1.5] text-[#1A1A1A] [text-wrap:pretty]">
-                From the park gate to the back office, Treepz runs your whole
-                ground transport operation in one place.
+              <p className="text-[clamp(15px,min(1.3vw,2.2vh),18px)] leading-[1.5] text-white [text-wrap:pretty]">
+              One platform for every trip. Companies, schools, parks and riders in 25 cities move with Treepz.
               </p>
 
               <div className="flex flex-wrap justify-center gap-2.5">
@@ -111,15 +109,14 @@ const navigate = useRouter()
                   onClick={() => {
                     navigate.push("/book-a-demo")
                   }}
-                  className="h-auto rounded-full bg-[#0A0A0A] px-[26px] py-[15px] text-[15px] font-semibold text-white hover:bg-[#222] hover:text-[#FFC044]"
+                  className="h-auto rounded-full bg-[#FFC044] px-[26px] py-[15px] text-[15px] font-semibold text-black hover:bg-[#222] hover:text-[#FFC044]"
                 >
                   Book a demo
                 </Button>
-
                 <Button
                   render={<Link href="#products" />}
                   variant="outline"
-                  className="h-auto rounded-full border border-black/30 bg-white/35 px-[26px] py-[15px] text-[15px] font-medium text-[#0A0A0A] backdrop-blur-xl hover:border-black hover:bg-white/50 hover:text-[#0A0A0A]"
+                  className="h-auto px-[26px] py-[15px] text-[15px] rounded-full border border-white/35 bg-white/10 backdrop-blur-md text-white font-medium text-[15px] transition-colors hover:border-white hover:text-white"
                 >
                   See the products
                 </Button>

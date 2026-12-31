@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { companyLinks, products } from "@/lib/site";
-import Image from "next/image";
 
 type Theme = "dark" | "light";
 type Menu = "products" | "company" | null;
@@ -14,7 +13,19 @@ export default function Navbar() {
   const [mobile, setMobile] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [open, setOpen] = useState<Menu>(null);
+
+  const navRef = useRef<HTMLElement | null>(null);
   const closeTimer = useRef<number | null>(null);
+  const openRef = useRef<Menu>(open);
+  const mobileOpenRef = useRef<boolean>(mobileOpen);
+
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
+
+  useEffect(() => {
+    mobileOpenRef.current = mobileOpen;
+  }, [mobileOpen]);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 999px)");
@@ -41,10 +52,12 @@ export default function Navbar() {
 
     const read = () => {
       const y = window.scrollY;
-      const menuOpen = open !== null || mobileOpen;
+      const menuOpen = openRef.current !== null || mobileOpenRef.current;
+
       if (menuOpen) nextHidden = false;
       else if (y > lastY + 4 && y > 240) nextHidden = true;
       else if (y < lastY - 4) nextHidden = false;
+
       lastY = y;
       setHidden(nextHidden);
 
@@ -76,7 +89,7 @@ export default function Navbar() {
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [open, mobileOpen]);
+  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -85,12 +98,30 @@ export default function Navbar() {
         setMobileOpen(false);
       }
     };
+    const onPointerDown = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpen(null);
+      }
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onPointerDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    };
   }, []);
 
   const clearClose = () => {
-    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    if (closeTimer.current) {
+      window.clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
   };
 
   const scheduleClose = () => {
@@ -103,20 +134,32 @@ export default function Navbar() {
     setOpen(menu);
   };
 
-  const logo = theme === "dark" ? "/assets/site/logo-white.png" : "/assets/site/logo-full.png";
+  const toggleMenu = (menu: Exclude<Menu, null>) => {
+    clearClose();
+    setOpen((prev) => (prev === menu ? null : menu));
+  };
+
+  const logo =
+    theme !== "dark" ? "/assets/site/logo-white.png" : "/assets/site/logo-full.png";
+
   const navTheme =
-    theme === "dark"
-      ? "border-[rgba(255,255,255,0.14)] bg-[rgba(18,18,18,0.5)] text-white"
-      : "border-[rgba(10,10,10,0.1)] bg-[rgba(255,255,255,0.78)] text-[#0a0a0a]";
+    theme !== "dark"
+      ? "border-white/15 bg-[#121212]/70 text-white"
+      : "border-black/10 bg-white/80 text-[#0a0a0a]";
+
+  const loginBorder =
+    theme !== "dark" ? "border-white/25" : "border-black/20";
 
   return (
     <>
       <header
-        className={`pointer-events-none fixed left-0 right-0 top-4 z-50 flex justify-center px-4 transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${hidden ? "-translate-y-[120px]" : "translate-y-0"
-          }`}
+        className={`pointer-events-none fixed left-0 right-0 top-4 z-50 flex justify-center px-4 transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          hidden ? "-translate-y-[120px]" : "translate-y-0"
+        }`}
       >
         <nav
-          className={`pointer-events-auto relative flex w-full max-w-[1100px] items-center justify-between gap-6 rounded-full border px-2 py-2 pl-[22px] backdrop-blur-[20px] [backdrop-filter:blur(20px)_saturate(140%)] [transition:background_0.6s,color_0.6s,border-color_0.6s] ${navTheme}`}
+          ref={navRef}
+          className={`pointer-events-auto relative flex w-full max-w-[1100px] items-center justify-between gap-6 rounded-full border py-2 pr-2 pl-[22px] backdrop-blur-[20px] backdrop-saturate-[140%] transition-[background-color,color,border-color] duration-[600ms] ${navTheme}`}
           aria-label="Primary"
           onMouseEnter={clearClose}
           onMouseLeave={scheduleClose}
@@ -140,18 +183,22 @@ export default function Navbar() {
               <div className="flex items-center gap-6 text-sm font-medium">
                 <button
                   type="button"
-                  className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent px-0 py-1.5 text-inherit hover:text-[#ffc044]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent px-0 py-1.5 text-inherit transition-colors hover:text-[#ffc044]"
                   aria-expanded={open === "products"}
                   onMouseEnter={() => showMenu("products")}
-                  onClick={() => showMenu("products")}
+                  onClick={() => toggleMenu("products")}
                 >
                   Products <span className="text-[10px] opacity-70">▾</span>
                 </button>
-                <Link className="px-0 py-1.5 hover:text-[#ffc044]" href="/#who" onMouseEnter={() => setOpen(null)}>
+                <Link
+                  className="px-0 py-1.5 transition-colors hover:text-[#ffc044]"
+                  href="/#who"
+                  onMouseEnter={() => setOpen(null)}
+                >
                   Who it&apos;s for
                 </Link>
                 <Link
-                  className="px-0 py-1.5 hover:text-[#ffc044]"
+                  className="px-0 py-1.5 transition-colors hover:text-[#ffc044]"
                   href="/problem-we-solve"
                   onMouseEnter={() => setOpen(null)}
                 >
@@ -159,20 +206,31 @@ export default function Navbar() {
                 </Link>
                 <button
                   type="button"
-                  className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent px-0 py-1.5 text-inherit hover:text-[#ffc044]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 border-0 bg-transparent px-0 py-1.5 text-inherit transition-colors hover:text-[#ffc044]"
                   aria-expanded={open === "company"}
                   onMouseEnter={() => showMenu("company")}
-                  onClick={() => showMenu("company")}
+                  onClick={() => toggleMenu("company")}
                 >
                   Company <span className="text-[10px] opacity-70">▾</span>
                 </button>
               </div>
-              <Link
-                href="/book-a-demo"
-                className="rounded-full bg-[#ffc044] px-[18px] py-2.5 text-sm font-semibold text-[#0a0a0a] whitespace-nowrap transition-colors hover:bg-[#ffcf6b]"
-              >
-                Book a demo
-              </Link>
+
+              <div className="flex items-center gap-3">
+                <Link
+                  href="/login"
+                  data-sb-open="login"
+                  className={`rounded-full border px-[18px] py-[9px] text-sm font-semibold text-inherit transition-colors hover:border-[#FFC044] hover:text-[#FFC044] ${loginBorder}`}
+                >
+                  Log in
+                </Link>
+                <Link
+                  href="/signup"
+                  data-sb-open="signup"
+                  className="rounded-full bg-[#FFC044] px-[18px] py-[10px] text-sm font-semibold text-[#0A0A0A] transition-colors hover:bg-[#ffcf6b]"
+                >
+                  Sign up
+                </Link>
+              </div>
             </>
           )}
 
@@ -180,16 +238,15 @@ export default function Navbar() {
             <div className="flex items-center gap-2">
               <Link
                 href="/book-a-demo"
-                className="rounded-full bg-[#ffc044] px-4 py-2.5 text-sm font-semibold text-[#0a0a0a] whitespace-nowrap transition-colors hover:bg-[#ffcf6b]"
+                className="whitespace-nowrap rounded-full bg-[#ffc044] px-4 py-2.5 text-sm font-semibold text-[#0a0a0a] transition-colors hover:bg-[#ffcf6b]"
               >
                 Book a demo
               </Link>
               <button
                 type="button"
-                className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full border bg-transparent text-lg text-inherit ${theme === "dark"
-                  ? "border-[rgba(255,255,255,0.14)]"
-                  : "border-[rgba(10,10,10,0.1)]"
-                  }`}
+                className={`grid h-11 w-11 cursor-pointer place-items-center rounded-full border bg-transparent text-lg text-inherit ${
+                  theme === "dark" ? "border-white/15" : "border-black/10"
+                }`}
                 aria-label="Menu"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(true)}
@@ -205,12 +262,12 @@ export default function Navbar() {
               onMouseEnter={clearClose}
               onMouseLeave={scheduleClose}
             >
-              <div className="grid grid-cols-3 gap-1.5 rounded-3xl border border-white/10 bg-[rgba(14,14,14,0.9)] p-4 text-white shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur-3xl">
+              <div className="grid grid-cols-3 gap-1.5 rounded-3xl border border-white/10 bg-[rgba(14,14,14,0.94)] p-4 text-white shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur-3xl">
                 {products.map((product) => (
                   <Link
                     key={product.slug}
                     href={`/book-a-demo?product=${product.slug}`}
-                    className="flex flex-col gap-1.5 rounded-[14px] border border-transparent p-4 text-white transition-colors duration-500 hover:border-[rgba(255,192,68,0.35)] hover:bg-white/5"
+                    className="flex flex-col gap-1.5 rounded-[14px] border border-transparent p-4 text-white transition-colors duration-300 hover:border-[rgba(255,192,68,0.35)] hover:bg-white/5"
                     onClick={() => setOpen(null)}
                   >
                     <span className="font-[var(--mono)] text-[11px] tracking-[0.14em] text-[#ffc044]">
@@ -219,7 +276,9 @@ export default function Navbar() {
                     <span className="font-[var(--sans)] text-[17px] font-semibold tracking-[-0.01em]">
                       {product.name}
                     </span>
-                    <span className="text-[13px] leading-[1.45] text-[#b8b8b4]">{product.line}</span>
+                    <span className="text-[13px] leading-[1.45] text-[#b8b8b4]">
+                      {product.line}
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -232,18 +291,22 @@ export default function Navbar() {
               onMouseEnter={clearClose}
               onMouseLeave={scheduleClose}
             >
-              <div className="grid grid-cols-2 gap-1.5 rounded-3xl border border-white/10 bg-[rgba(14,14,14,0.9)] p-4 text-white shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur-3xl">
+              <div className="grid grid-cols-2 gap-1.5 rounded-3xl border border-white/10 bg-[rgba(14,14,14,0.94)] p-4 text-white shadow-[0_30px_80px_rgba(0,0,0,0.35)] backdrop-blur-3xl">
                 {companyLinks.map((item) => (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="flex flex-col gap-1 rounded-[14px] border border-transparent p-4 text-white transition-colors duration-500 hover:border-[rgba(255,192,68,0.35)] hover:bg-white/5"
+                    className="flex flex-col gap-1 rounded-[14px] border border-transparent p-4 text-white transition-colors duration-300 hover:border-[rgba(255,192,68,0.35)] hover:bg-white/5"
                     target={item.external ? "_blank" : undefined}
                     rel={item.external ? "noopener noreferrer" : undefined}
                     onClick={() => setOpen(null)}
                   >
-                    <span className="font-[var(--sans)] text-[17px] font-semibold">{item.name}</span>
-                    <span className="text-[13px] leading-[1.45] text-[#b8b8b4]">{item.line}</span>
+                    <span className="font-[var(--sans)] text-[17px] font-semibold">
+                      {item.name}
+                    </span>
+                    <span className="text-[13px] leading-[1.45] text-[#b8b8b4]">
+                      {item.line}
+                    </span>
                   </Link>
                 ))}
               </div>
@@ -253,7 +316,12 @@ export default function Navbar() {
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-[60] flex flex-col gap-1.5 overflow-auto bg-[#0a0a0a] p-6 text-white" role="dialog" aria-label="Menu">
+        <div
+          className="fixed inset-0 z-[60] flex flex-col gap-1.5 overflow-auto bg-[#0a0a0a] p-6 text-white"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+        >
           <div className="mb-5 flex items-center justify-between">
             <img
               src="/assets/site/logo-white.png"
@@ -271,7 +339,10 @@ export default function Navbar() {
               ✕
             </button>
           </div>
-          <span className="font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#ffc044]">PRODUCTS</span>
+
+          <span className="font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#ffc044]">
+            PRODUCTS
+          </span>
           {products.map((product) => (
             <Link
               key={product.slug}
@@ -282,7 +353,10 @@ export default function Navbar() {
               {product.name}
             </Link>
           ))}
-          <span className="mt-5 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#ffc044]">COMPANY</span>
+
+          <span className="mt-5 font-[var(--mono)] text-[11px] tracking-[0.16em] text-[#ffc044]">
+            COMPANY
+          </span>
           {companyLinks.map((item) => (
             <Link
               key={item.name}
@@ -295,6 +369,7 @@ export default function Navbar() {
               {item.name}
             </Link>
           ))}
+
           <Link
             href="/#who"
             className="mt-5 py-2.5 font-[var(--sans)] text-xl font-medium text-white hover:text-[#ffc044]"
@@ -309,6 +384,23 @@ export default function Navbar() {
           >
             The problem we solve
           </Link>
+
+          <div className="mt-6 flex gap-3">
+            <Link
+              href="/login"
+              className="flex-1 rounded-full border border-white/25 py-3 text-center text-sm font-semibold text-white hover:border-[#FFC044] hover:text-[#FFC044]"
+              onClick={() => setMobileOpen(false)}
+            >
+              Log in
+            </Link>
+            <Link
+              href="/signup"
+              className="flex-1 rounded-full bg-[#FFC044] py-3 text-center text-sm font-semibold text-[#0A0A0A] hover:bg-[#ffcf6b]"
+              onClick={() => setMobileOpen(false)}
+            >
+              Sign up
+            </Link>
+          </div>
         </div>
       )}
     </>

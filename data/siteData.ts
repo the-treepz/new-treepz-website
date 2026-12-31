@@ -1,3 +1,4 @@
+import { Article } from "@/lib/types";
 
 export const products = [
   {
@@ -72,34 +73,112 @@ export const hubs = [
 ];
 
 export const logos = [
-  "https://www.treepz.com/Companies%20Trust%20Us%20(3).png",
-  "https://www.treepz.com/parternlogo.png",
-  "https://www.treepz.com/Companies%20Trust%20(7).png",
-  "https://www.treepz.com/truenorth.png",
-  "https://www.treepz.com/Companies%20Trust%20(2).png",
-  "https://www.treepz.com/Companies%20Trust%20Us%20Quantum%20Dynamics.png",
-  "https://www.treepz.com/Companies%20that%20trust%20us.png",
-  "https://www.treepz.com/nssf.png",
-  "https://www.treepz.com/Companies%20Trust%20(5).png",
-  "https://www.treepz.com/GopelPillarsChurch.png",
-  "https://www.treepz.com/MTN.png",
-  "https://www.treepz.com/BrightSparks.png",
-  "https://www.treepz.com/RBS.png",
-  "https://www.treepz.com/EleveationChurch.png",
-  "https://www.treepz.com/liberty%20(1).png",
-  "https://www.treepz.com/Lagos%20Business%20School%20(1).png",
-  "https://www.treepz.com/Companies%20Trust%20(4).png",
-  "https://www.treepz.com/Kingmakers%20(1).png",
-  "https://www.treepz.com/kere.png",
-  "https://www.treepz.com/investmentreview.png",
-  "https://www.treepz.com/intercar.png",
-  "https://www.treepz.com/Companies%20Trust%20Us%20(1).png",
-  "https://www.treepz.com/Companies%20Trust%20(3).png",
-  "https://www.treepz.com/eagc%20(2).png",
-  "https://www.treepz.com/Companies%20Trust%20Dalberg.png",
-  "https://www.treepz.com/cu-logo.png",
-  "https://www.treepz.com/Companies%20Trust%20(1).png",
-  "https://www.treepz.com/Companies%20trust%20us.png",
-  "https://www.treepz.com/jereimah.png",
-  "https://www.treepz.com/LBS-Logo.png",
+  "/assets/logo/Companies.png",
+  "/assets/logo/parternlogo.png",
+  "/assets/logo/Companies7.png",
+  "/assets/logo/truenorth.png",
+  "/assets/logo/Companies2.png",
+  "/assets/logo/CompaniesTrustUsQuantumDynamics.png",
+  "/assets/logo/Companiesthattrustus.png",
+  "/assets/logo/nssf.png",
+  "/assets/logo/CompaniesTrust5.png",
+  "/assets/logo/GopelPillarsChurch.png",
+  "/assets/logo/MTN.png",
+  "/assets/logo/BrightSparks.png",
+  "/assets/logo/RBS.png",
+  "/assets/logo/EleveationChurch.png",
+  "/assets/logo/liberty1.png",
+  "/assets/logo/LagosBusinessSchool1.png",
+  "/assets/logo/CompaniesTrust4.png",
+  "/assets/logo/Kingmakers1.png",
+  "/assets/logo/kere.png",
+  "/assets/logo/investmentreview.png",
+  "/assets/logo/intercar.png",
+  "/assets/logo/CompaniesTrustUs1.png",
+  "/assets/logo/CompaniesTrust3.png",
+  "/assets/logo/eagc2.png",
+  "/assets/logo/CompaniesTrustDalberg.png",
+  "/assets/logo/cu-logo.png",
+  "/assets/logo/CompaniesTrust1.png",
+  "/assets/logo/Companiestrust.png",
+  "/assets/logo/jereimah.png",
+  "/assets/logo/LBS-Logo.png"
 ];
+
+export const ARTICLES: Article[] = [
+  {
+    id: '1',
+    category: 'Blog',
+    eyebrow: 'FEATURED · STORY',
+    date: '5 Aug 2026',
+    title: 'Live at CMS T&M: how TMO took a motor park from paper to platform',
+    excerpt:
+      'On the CMS–Ajah corridor, the Treepz platform now runs ticketing, cashless fares and trip records for CMS T&M — delivered as TMO.',
+    imageUrl:'/assets/site/proof-andy.png',
+    ctaLabel: 'Read the story',
+    featured: true,
+    more:[
+      {
+        content:"CMS T&M runs one of the busiest corridors in Lagos, between CMS and Ajah. Until this year, most of the operation ran the way most parks in the city still run: cash at the gate, paper ledgers in the office, and a lot of trust in between.",
+      },
+       {
+        content:"TMO is the name of the deployment Treepz built for CMS T&M’s parks and terminals. It puts ticketing, cashless payment and trip records on one system, so every departure, every fare and every driver’s day leaves a record.",
+      },
+       {
+        caption:"Launch day",
+        content:"The launch brought drivers, riders, park officials and the Treepz team together at the park. Andy Akhigbe, MD/CEO of CMS T&M, spoke to drivers and riders about what the change means for them: clearer earnings for drivers, no cash needed for riders, and a full picture of the operation for the business.",
+        highlight:"Every trip, every fare, every bus — in one place."
+      },
+       {
+        caption:"What changed",
+        content:"Riders now pay cashless. Drivers can see what they earned. And for the first time, CMS T&M can see trips, passengers and fares live, by bus and by route, instead of reconciling paper at the end of the day.",
+      },
+       {
+        content:"In the weeks after launch, the operation reported more daily riders, around 180 buses on the platform and thousands of rider cards issued — numbers the park could not have counted reliably before.",
+      }, 
+      {
+        caption:"Why records matter",
+        content:"A recorded trip history is more than a report. It is the proof of real earnings and real demand that operators need when they talk to banks and financiers about growing their fleets. TMO gives CMS T&M that history, trip by trip.",
+      },
+    ],
+    external:{
+      link:"https://techcabal.com/2023/05/04/treepz-pivot-to-car-sharing/",
+      text:`<span>
+                Read the original coverage at 
+             <strong className="font-semibold text-[#8A660F]">TechCabal</strong>
+            </span>`
+    }
+  },
+  {
+    id: '2',
+    category: 'Newsroom',
+    eyebrow: 'NEWSROOM',
+    date: '1 Aug 2025',
+    title: 'Treepz opens its North American headquarters in Canada',
+    excerpt:'Treepz launched Canadian operations at Brampton City Hall, with a two-year partnership with the University of Toronto–supported African Impact Initiative as its first client.',
+    imageUrl:'/assets/products/interstate.jpg',
+    ctaLabel: 'Read the story',
+    more:[
+      {
+        content:"Treepz took its first step into North America in August 2025, launching Canadian operations at Brampton City Hall during National Black Business Month.",
+      },
+       {
+        content:"Mayor Patrick Brown welcomed the founders, board members and team, and described corporate mobility as part of the wider global logistics conversation.",
+      },
+       {
+        caption:"A first client from day one",
+        content:"Treepz Canada began with a two-year partnership with the African Impact Initiative, supported by the University of Toronto. It is the company’s first client relationship in the Canadian market.",
+      },
+       {
+        content:"Canada now anchors Treepz's North American corporate travel and mobility work, alongside its operations across West and East Africa.",
+      }
+    ],
+    external:{
+      text:`<span>
+                Read the original coverage at 
+             <strong className="font-semibold text-[#8A660F]">Invest Brampton</strong>
+            </span>`,
+      link:"https://investbrampton.ca/treepz-launches-north-american-headquarters-in-brampton-expanding-its-footprint-into-the-canadian-market/"
+    }
+  }
+]

@@ -26,3 +26,24 @@ export interface DemoReply {
      createdAt:string;
 }
 
+export interface Article {
+  id: string;
+  category: 'Blog' | 'Newsroom';
+  eyebrow: string;
+  date: string;
+  title: string;
+  excerpt: string;
+  imageUrl: string;
+  ctaLabel: string;
+  featured?: boolean;
+  more?:{ 
+    caption?:string;
+    highlight?:string;
+    content?:string;
+    }[];
+  content?:string[],
+  external?:{
+      text?:string;
+      link?:string;
+    }
+}

@@ -64,21 +64,21 @@ export const companyLinks: CompanyLink[] = [
     line: "Who we are, where we operate and the team behind Treepz.",
     href: "/about",
   },
-  {
-    name: "Careers",
-    line: "Open roles across our teams.",
-    href: "https://treepz.notion.site/Open-Positions-at-Treepz-Global-1cf36abc474280d7ac3ee66442ac824b",
-    external: true,
-  },
+  // {
+  //   name: "Careers",
+  //   line: "Open roles across our teams.",
+  //   href: "https://treepz.notion.site/Open-Positions-at-Treepz-Global-1cf36abc474280d7ac3ee66442ac824b",
+  //   external: true,
+  // },
   {
     name: "Blog",
     line: "Stories from the parks, campuses and roads we move.",
-    href: "/blog?cat=stories",
+    href: "/blog?cat=blog",
   },
   {
     name: "Newsroom",
     line: "Announcements and Treepz in the press.",
-    href: "/blog?cat=news",
+    href: "/blog?cat=newsroom",
   },
 ];
 

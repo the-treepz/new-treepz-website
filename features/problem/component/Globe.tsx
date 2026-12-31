@@ -61,7 +61,7 @@ export default function Globe() {
       <div className="relative mx-auto mt-6 h-[420px] max-w-[1400px] sm:h-[560px] lg:h-[760px]">
         <canvas
           data-globe
-          aria-label="A slowly turning globe at night with glowing yellow routes linking Treepz cities."
+          aria-label="A slowly turning globe at night with glowing yellow routes linking Treepz cities: Lagos, Abuja, Accra, Nairobi, Kampala and Toronto."
           className="absolute inset-0 block h-full w-full"
         />
 
